@@ -20,9 +20,11 @@ const build = () => {
   scene.fog = new THREE.Fog(BG, 17, 58);
   // 2: everything. 1: no mirror floor (phones start here). 0: no shadows either. Slow devices step down by themselves.
   let level = matchMedia('(pointer: coarse)').matches || innerWidth <= 1000 ? 1 : 2;
+  // Phones and tablets: fewer lights, simpler shapes and smaller pictures, so the motion stays smooth.
+  const lite = level < 2;
   const FLOOR = -0.55;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = lite ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
 
   // Soft boxes of light, only used for reflections.
@@ -50,7 +52,9 @@ const build = () => {
   const alarmLight = new THREE.PointLight(0xff4a30, 0, 14, 1.6);
   alarmLight.position.set(GATE + 0.6, 1.4, 0);
   scene.add(alarmLight);
-  for (const [x, y, z, c, k] of [[0, 4, 3, 0x4d94ff, 40], [10, 4, 2, 0x4d94ff, 50], [21, 4, 4, 0x4d94ff, 50], [GATE, 5, 3, 0x9cc6ff, 70], [42, 5, 3, 0x4d94ff, 60]]) {
+  const guide = lite ? new THREE.PointLight(0x3fb0ff, 60, 18, 1.7) : null;
+  if (guide) scene.add(guide);
+  else for (const [x, y, z, c, k] of [[0, 4, 3, 0x4d94ff, 40], [10, 4, 2, 0x4d94ff, 50], [21, 4, 4, 0x4d94ff, 50], [GATE, 5, 3, 0x9cc6ff, 70], [42, 5, 3, 0x4d94ff, 60]]) {
     const lamp = new THREE.PointLight(c, k, 16, 1.8);
     lamp.position.set(x, y, z);
     scene.add(lamp);
@@ -117,7 +121,7 @@ const build = () => {
       bar(LENGTH + 6, 0.028, 0.05, edge, 15, 0.135, z + side);
     }
   }
-  rows(new THREE.CylinderGeometry(0.062, 0.062, 1.46, 10).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x4a5f86, metalness: 0.9, roughness: 0.26 }), steps(-18, 48, 0.36, (x) => both.map((z) => [x, 0.05, z])));
+  rows(new THREE.CylinderGeometry(0.062, 0.062, 1.46, lite ? 6 : 10, 1, lite).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x4a5f86, metalness: 0.9, roughness: 0.26 }), steps(-18, 48, 0.36, (x) => both.map((z) => [x, 0.05, z])));
   rows(new THREE.BoxGeometry(0.18, 0.52, 0.18), metal, steps(-14, 46, 5, (x) => both.flatMap((z) => [[x, -0.3, z - 0.72], [x, -0.3, z + 0.72]])));
   rows(new THREE.BoxGeometry(0.4, 0.05, 0.4), dark, steps(-14, 46, 5, (x) => both.flatMap((z) => [[x, -0.525, z - 0.72], [x, -0.525, z + 0.72]])));
   rows(new THREE.BoxGeometry(0.12, 0.045, 0.02), lamp, steps(-16, 46, 1.25, (x) => both.map((z) => [x, -0.01, z + 0.872])));
@@ -136,7 +140,7 @@ const build = () => {
     shape.absarc(-a, b, r, Math.PI / 2, Math.PI);
     shape.absarc(-a, -b, r, Math.PI, Math.PI * 1.5);
     shape.absarc(a, -b, r, Math.PI * 1.5, Math.PI * 2);
-    return new THREE.ExtrudeGeometry(shape, { depth: d - r * 2, bevelEnabled: true, bevelThickness: r, bevelSize: 0.001, bevelSegments: 3, curveSegments: 5 }).translate(0, 0, -(d / 2 - r));
+    return new THREE.ExtrudeGeometry(shape, { depth: d - r * 2, bevelEnabled: true, bevelThickness: r, bevelSize: 0.001, bevelSegments: lite ? 1 : 3, curveSegments: lite ? 2 : 5 }).translate(0, 0, -(d / 2 - r));
   };
   // Panels, grooves and light seams are drawn by the material, so detail costs no extra shapes.
   const PATTERN = {
@@ -160,7 +164,9 @@ const build = () => {
   const flock = (geometry, n, kind) => {
     const m = new THREE.InstancedMesh(geometry, lit(kind), n);
     m.frustumCulled = false;
-    m.castShadow = m.receiveShadow = true;
+    m.castShadow = true;
+    // Phones redraw shadows every second picture, so moving boxes don't catch any themselves.
+    m.receiveShadow = !lite;
     m.setColorAt(0, WHITE);
     scene.add(m);
     return m;
@@ -236,9 +242,12 @@ const build = () => {
   };
   const screen = (x, y, z, width, turn, w, h, draw) => {
     const c = document.createElement('canvas');
-    c.width = w;
-    c.height = h;
-    const g = c.getContext('2d'), map = new THREE.CanvasTexture(c);
+    const fine = lite ? 0.6 : 1;
+    c.width = w * fine;
+    c.height = h * fine;
+    const g = c.getContext('2d', { alpha: true });
+    g.scale(fine, fine);
+    const map = new THREE.CanvasTexture(c);
     map.colorSpace = THREE.SRGBColorSpace;
     map.generateMipmaps = false;
     map.minFilter = THREE.LinearFilter;
@@ -454,7 +463,25 @@ const build = () => {
   }
   // Release: bars that rise as good work arrives.
   const bars = [];
-  for (let i = 0; i < 13; i++) bars.push(bar(0.34, 1, 0.34, new THREE.MeshStandardMaterial({ color: 0x1aa0f5, emissive: 0x06559c, roughness: 0.3, metalness: 0.25 }), 37.2 + i * 0.72, 0, 0));
+  for (let i = 0; i < 13; i++) bars.push(bar(0.34, 1, 0.34, new THREE.MeshStandardMaterial({ color: lite ? 0x0686cc : 0x1aa0f5, emissive: lite ? 0x04507f : 0x06559c, roughness: lite ? 0.55 : 0.3, metalness: 0.25 }), 37.2 + i * 0.72, 0, 0));
+
+  // On phones, fixed parts of the same material become one shape, so each picture takes far fewer steps.
+  if (lite) {
+    scene.updateMatrixWorld(true);
+    for (const material of [dark, metal, edge]) {
+      const parts = [];
+      scene.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && o.material === material) parts.push(o); });
+      const all = parts.map((o) => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); return g.applyMatrix4(o.matrixWorld); }), joined = new THREE.BufferGeometry();
+      for (const [name, size] of [['position', 3], ['normal', 3]]) {
+        const data = new Float32Array(all.reduce((n, g) => n + g.attributes[name].array.length, 0));
+        let at = 0;
+        for (const g of all) { data.set(g.attributes[name].array, at); at += g.attributes[name].array.length; }
+        joined.setAttribute(name, new THREE.BufferAttribute(data, size));
+      }
+      mesh(joined, material);
+      for (const o of parts) { while (o.children.length) scene.attach(o.children[0]); o.removeFromParent(); }
+    }
+  }
 
   /* ---------- One moment of the pipeline ---------- */
   const packets = (t) => {
@@ -545,12 +572,17 @@ const build = () => {
   ].map(([from, to]) => [new THREE.Vector3(...from), new THREE.Vector3(...to)]);
   const track = [0, 1].map((n) => new THREE.CatmullRomCurve3(PATH.map((p) => p[n]), false, 'centripetal'));
   const eye = new THREE.Vector3(), look = new THREE.Vector3(), spare = new THREE.Vector3();
+  let turn = false, shade = '', step = -1;
   let time = 24, spot = -1, mx = 0, my = 0, tx = 0, ty = 0, tall = false;
   const stops = [...journey.querySelectorAll('[data-stop]')], links = [...journey.querySelectorAll('.rail a')];
   const still = () => document.documentElement.classList.contains('still');
   // Where the reader is, from 0 (first screen) to 5 (last stop).
+  let places = null;
+  new ResizeObserver(() => { places = null; }).observe(journey);
+  document.fonts.addEventListener('loadingdone', () => { places = null; });
   const wanted = () => {
-    const middle = innerHeight / 2, mids = stops.map((s) => { const b = s.getBoundingClientRect(); return b.top + b.height / 2 - middle; });
+    if (!places) { const top = journey.getBoundingClientRect().top; places = stops.map((s) => { const b = s.getBoundingClientRect(); return b.top + b.height / 2 - top; }); }
+    const middle = innerHeight / 2 - journey.getBoundingClientRect().top, mids = places.map((y) => y - middle);
     if (mids[0] >= 0) return 0;
     for (let i = 1; i < mids.length; i++) if (mids[i] > 0) return i - 1 + mids[i - 1] / (mids[i - 1] - mids[i]);
     return mids.length - 1;
@@ -574,22 +606,25 @@ const build = () => {
     // On the first screen it sits lower, under the headline.
     const first = 1 - smooth(0, 0.8, spot), w = canvas.clientWidth, h = canvas.clientHeight;
     camera.setViewOffset(w, h, tall ? 0 : -w * (w >= 1500 ? 0.13 : 0.19), h * (tall ? 0.2 - first * 0.47 : -0.17 * first), w, h);
-    journey.style.setProperty('--first', first.toFixed(3));
+    if (shade !== first.toFixed(3)) journey.style.setProperty('--first', shade = first.toFixed(3));
     packets(time);
+    let painted = false;
     for (const s of screens) {
       if (s.paint) { s.m.material.opacity = 1 - first * 0.94; s.m.visible = first < 0.97; }
       s.m.position.y = s.y + Math.sin(time * 0.9 + s.m.position.x) * 0.06;
-      if (s.paint && s.m.visible && (s.last < 0 || (time - s.last > 0.05 && Math.abs(look.x - s.m.position.x) < 11))) { s.last = time; s.paint(time); }
+      if (s.paint && s.m.visible && (s.last < 0 || (time - s.last > (lite ? 0.1 : 0.05) && !(lite && painted) && Math.abs(look.x - s.m.position.x) < (lite ? 7 : 11)))) { s.last = time; painted = true; s.paint(time); }
     }
     // Labels fade out before they reach the words on the left.
     for (const l of labels) l.material.opacity = (1 - first) * (tall ? 1 : smooth(-0.14, 0.06, spare.copy(l.position).project(camera).x));
     const now = Math.round(spot);
-    links.forEach((a, i) => { if (i + 1 === now) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+    if (step !== now) links.forEach((a, i) => { if (i + 1 === now) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+    step = now;
     for (const a of arches) a.shaft.rotation.y = Math.atan2(eye.x - a.x, eye.z - a.z);
     const mid = Math.round(look.x * 4) / 4;
     sun.position.set(mid - 7, 13, 9);
     sun.target.position.set(mid, 0, -1);
-    renderer.shadowMap.needsUpdate = level > 0;
+    if (guide) guide.position.set(look.x + 1, 4.4, 3.6);
+    renderer.shadowMap.needsUpdate = level > 0 && (!lite || !dt || (turn = !turn));
     if (level > 1) reflect();
     if (film) film.show(); else renderer.render(scene, camera);
   };
@@ -622,7 +657,7 @@ const build = () => {
   const film = (() => {
     if (!renderer.extensions.has('EXT_color_buffer_float') && !renderer.extensions.has('EXT_color_buffer_half_float')) return null;
     const make = (samples = 0) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples, depthBuffer: samples > 0 });
-    const whole = make(level > 1 ? 4 : 2), blurs = Array.from({ length: 6 }, () => make());
+    const whole = make(level > 1 ? 4 : 2), blurs = Array.from({ length: lite ? 4 : 6 }, () => make()), skip = lite ? 2 : 1;
     const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), sheet = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), stage = new THREE.Scene();
     sheet.frustumCulled = false;
     stage.add(sheet);
@@ -645,7 +680,7 @@ const build = () => {
       }`, { map: { value: whole.texture }, bloom: { value: blurs[0].texture }, t: { value: 0 } });
     const pass = (material, target) => { sheet.material = material; renderer.setRenderTarget(target); renderer.render(stage, flat); };
     return {
-      size(w, h) { whole.setSize(w, h); blurs.forEach((b, i) => b.setSize(Math.max(2, w >> (i + 1)), Math.max(2, h >> (i + 1)))); },
+      size(w, h) { whole.setSize(w, h); blurs.forEach((b, i) => b.setSize(Math.max(2, w >> (i + skip)), Math.max(2, h >> (i + skip)))); },
       show() {
         renderer.setRenderTarget(whole);
         renderer.render(scene, camera);
@@ -665,16 +700,16 @@ const build = () => {
 
   const set = (to) => { level = to; shine.power.value = to > 1 ? 1 : 0; sun.castShadow = to > 0; };
   set(level);
-  let dpr = Math.min(devicePixelRatio || 1, 1.75);
+  let dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 1.75);
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     tall = w <= 1000;
     // Never more than about four million points, however large the screen.
-    const ratio = Math.min(dpr, Math.sqrt(4e6 / (w * h)));
+    const ratio = Math.min(dpr, Math.sqrt((lite ? 8.5e5 : 4e6) / (w * h)));
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     film?.size(Math.floor(w * ratio), Math.floor(h * ratio));
-    mirror.setSize(Math.max(4, Math.floor(w * ratio / 2)), Math.max(4, Math.floor(h * ratio / 2)));
+    if (!lite) mirror.setSize(Math.max(4, Math.floor(w * ratio / 2)), Math.max(4, Math.floor(h * ratio / 2)));
     camera.aspect = w / h;
     // Keep the action clear of the words: to the right on wide screens, above them on phones.
     draw();
@@ -691,8 +726,8 @@ const build = () => {
     last = now;
     draw(Math.min(gap, 0.05));
     frames++;
-    if (gap > 0.026 && gap < 0.5) slow++;
-    if (frames === 50) { if (slow > 28) { if (level === 2) set(1); else if (dpr > 1) { dpr = Math.max(1, dpr * 0.78); size(); } else if (level) set(0); else if (dpr > 0.7) { dpr = Math.max(0.7, dpr * 0.78); size(); } } frames = slow = 0; }
+    if (gap > (lite ? 0.02 : 0.026) && gap < 0.5) slow++;
+    if (frames === 50) { if (slow > (lite ? 9 : 28)) { if (level === 2) set(1); else if (dpr > 1) { dpr = Math.max(1, dpr * 0.78); size(); } else if (level) set(0); else if (dpr > 0.7) { dpr = Math.max(0.7, dpr * 0.78); size(); } } frames = slow = 0; }
     frame = seen && !still() ? requestAnimationFrame(loop) : 0;
   };
   const wake = () => { if (!frame && seen && !still()) { last = performance.now(); frame = requestAnimationFrame(loop); } };
@@ -700,6 +735,15 @@ const build = () => {
   new MutationObserver(wake).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   addEventListener('scroll', () => { if (seen && still()) draw(); }, { passive: true });
   canvas.addEventListener('webglcontextlost', () => journey.classList.add('flat'));
+  // Phones prepare every part once now, so nothing has to be made ready in the middle of a scroll.
+  if (lite && film) {
+    const kept = [];
+    scene.traverse((o) => { kept.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; });
+    for (const s of screens) if (s.paint) s.paint(time);
+    film.show();
+    for (const [o, visible, culled] of kept) { o.visible = visible; o.frustumCulled = culled; }
+    draw();
+  }
   journey.classList.add('ready');
   // Lets the checks and the share picture pose the scene.
   window.pipeline = { draw, at: () => spot, level: (to) => (to === undefined ? level : set(to)), time: (to) => { time = to; } };
