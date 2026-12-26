@@ -104,6 +104,28 @@
   calm.addEventListener('change', () => { playing = !calm.matches; sync(); });
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(scene);
 
+  /* ---------- QA Hub screens ---------- */
+  const SHOTS = {
+    dashboard: ['QA Hub dashboard with test case counts, results per day, automation pass rate and code coverage',
+      'Results per day, pass rate and code coverage for one project, on a dashboard each team arranges itself.'],
+    'test-run': ['A test run where two steps passed and the third failed, with a Create bug button',
+      'Testers mark each step and say what happened. A failed step can become a Jira bug from the same screen.'],
+    'api-testing': ['An API request that places an order, with a 201 response and all 5 assertions passed',
+      'Requests carry their own checks and pass values on, so a whole checkout can run as one collection.'],
+    'load-test': ['A load test with 40 virtual users, all thresholds met, and four charts over time',
+      'k6 load tests with live charts and pass or fail limits, so a slowdown is caught before release.'],
+    release: ['A release marked Not ready because 2 of its 8 quality gates failed',
+      'Quality gates check tests, stories, bugs and coverage, then say whether the release is ready and why.'],
+  };
+  const tabs = [...document.querySelectorAll('[data-shot]')];
+  for (const b of tabs) b.onclick = () => {
+    const [alt, say] = SHOTS[b.dataset.shot];
+    for (const o of tabs) o.setAttribute('aria-pressed', o === b);
+    $('hub-shot').src = `assets/qahub-${b.dataset.shot}.webp`;
+    $('hub-shot').alt = alt;
+    $('hub-say').textContent = say;
+  };
+
   /* ---------- Framework picker ---------- */
   const WHY = {
     page: 'Only that screen’s page object is updated. The UI tests that use it stay as they are.',

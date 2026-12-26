@@ -27,6 +27,7 @@
     <a class="name" href="#top"><img src="assets/favicon.svg" alt="" width="30" height="30">Shaibaz Mohammed</a>
     <ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#qahub">QA Hub</a></li>
       <li><a href="#apps">Apps</a></li>
       <li><a href="#code">Code</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -204,6 +205,33 @@
       <div><h3>Building blocks</h3><p data-part="page" class="hit"><b>Page objects</b>One class per screen</p><p data-part="api"><b>API client</b>Request specs, POJOs</p><p><b>Payload builders</b>Builder pattern</p><p><b>Test data</b>Data-driven providers</p></div>
       <div><h3>Core</h3><p data-part="driver"><b>Driver manager</b>Factory, ThreadLocal</p><p data-part="config"><b>Config</b>One per environment</p><p><b>Utilities</b>Collections, Streams</p><p><b>Reporting</b>HTML report per run</p></div>
       <div><h3>Pipeline</h3><p class="full" data-part="ci"><b>Jenkins and AWS CodePipeline</b>Run in parallel, check the quality gate, publish the report</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band plain" id="qahub" aria-labelledby="qahub-h">
+  <div class="in">
+    <div class="hub">
+      <div>
+        <h2 id="qahub-h">QA Hub, the test platform I’m building</h2>
+        <p class="lede">Test cases, API checks, load tests, coverage and Jira usually live in separate tools. QA Hub puts them in one place that a team can host itself.</p>
+        <div class="ask" role="group" aria-label="Pick a screen">
+          <button type="button" data-shot="dashboard" aria-pressed="true">Dashboard</button>
+          <button type="button" data-shot="test-run" aria-pressed="false">Run a test</button>
+          <button type="button" data-shot="api-testing" aria-pressed="false">Check an API</button>
+          <button type="button" data-shot="load-test" aria-pressed="false">Load test</button>
+          <button type="button" data-shot="release" aria-pressed="false">Ready to release?</button>
+        </div>
+      </div>
+      <figure>
+        <img id="hub-shot" src="assets/qahub-dashboard.webp" width="1600" height="1040" loading="lazy" alt="QA Hub dashboard with test case counts, results per day, automation pass rate and code coverage">
+        <figcaption id="hub-say" aria-live="polite">Results per day, pass rate and code coverage for one project, on a dashboard each team arranges itself.</figcaption>
+      </figure>
+    </div>
+    <div class="kit">
+      <div><h3>Manual testing</h3><p>Versioned test cases, step-by-step runs with evidence, and Jira bugs created from a failed step.</p></div>
+      <div><h3>Automated testing</h3><p>Results from CI, flaky test tracking, API and database checks, k6 load tests, and coverage gates on pull requests.</p></div>
+      <div><h3>How it’s built</h3><p>TypeScript throughout, with Next.js, NestJS, PostgreSQL and Prisma. The code is private, and these screens show demo data.</p></div>
     </div>
   </div>
 </section>

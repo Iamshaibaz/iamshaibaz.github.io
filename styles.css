@@ -122,6 +122,12 @@ nav ul a:hover { text-decoration: underline; text-decoration-color: var(--yellow
 .stack .full { grid-column: 2 / -1; }
 .stack .hit, .stack .hit b { background: var(--yellow); color: var(--navy); }
 
+/* QA Hub */
+.hub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+.hub h2 { font-size: clamp(32px, 3.9vw, 50px); }
+.hub img { width: 100%; border-radius: 14px; background: #fff; outline: 1px solid var(--line); box-shadow: 0 24px 44px -22px #10123a80; }
+.hub figcaption { margin-top: 16px; min-height: 3.1em; color: var(--soft); text-wrap: pretty; }
+
 /* Apps */
 .apps { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(36px, 4.5vw, 68px); margin-top: clamp(32px, 4vw, 56px); }
 .apps .col { display: grid; gap: clamp(32px, 3.4vw, 48px); align-content: start; }
@@ -168,7 +174,7 @@ footer a { color: #fff; }
   .hero h1 { width: auto; max-width: none; }
   .apps .col { display: contents; }
   .apps .more { order: 1; }
-  .results .in, .job, .apps { grid-template-columns: minmax(0, 1fr); }
+  .results .in, .job, .apps, .hub { grid-template-columns: minmax(0, 1fr); }
   .certs, .kit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stack > div { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; }
   .stack h3, .stack .full { grid-column: 1 / -1; }
@@ -190,6 +196,7 @@ footer a { color: #fff; }
   .days li { padding: 0 10px; min-height: 48px; }
 }
 @media (max-width: 420px) {
+  nav ul { font-size: 14px; gap: 6px; }
   .more, .certs, .kit { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
