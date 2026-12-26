@@ -1,108 +1,22 @@
-// The page reads fully without this file. It runs the conveyor and the framework picker.
+// The page reads fully without this file. It runs the four pickers.
 {
   const $ = (id) => document.getElementById(id);
-  const NS = 'http://www.w3.org/2000/svg';
 
-  /* ---------- Conveyor ---------- */
-  const BELT = 380, GATE = 900, TRAP = 1098, TRUCK = 1370;
-  const SPEED = 125;      // scene units per second
-  const GAP = 235;        // distance between builds
-  const PATTERN = [0, 0, 1, 0, 0, 0, 1]; // 1 = has a bug
-
-  const scene = $('scene'), layer = $('parcels'), count = $('count'), pause = $('pause');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let items = [], queue = [], step = 0, shipped = 0, blocked = 0;
-  let playing = !calm.matches, onScreen = true, last = 0, frame = 0, mood = '', moodLeft = 0, trap = 0;
-
-  // Narrow screens zoom in on the gate instead of shrinking the whole factory.
-  const fit = () => {
-    const w = innerWidth;
-    scene.setAttribute('viewBox', w <= 640 ? '640 36 580 524' : w <= 960 ? '420 36 1020 524' : '0 0 1440 560');
+  /* ---------- Release check at the top ---------- */
+  const LANES = {
+    software: { at: 2, pass: 'Every test passed, so the build is released.', stop: 'Stopped at API tests. Nothing reaches customers.' },
+    data: { at: 2, pass: 'Every check passed, so the new data is published.', stop: 'Stopped at amounts. The old data stays in place.' },
   };
-
-  const add = (x, bug) => {
-    const el = document.createElementNS(NS, 'use');
-    el.setAttribute('href', bug ? '#bug' : '#parcel');
-    layer.append(el);
-    items.push({ el, x, y: BELT, bug, turn: 0, fall: 0, seen: x > GATE });
-  };
-
-  // A falling build shrinks a little so it fits inside the bin.
-  const place = (p) => p.el.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.turn.toFixed(1)}) scale(${(1 - 0.45 * Math.min(1, (p.y - BELT) / 130)).toFixed(3)})`);
-  const tally = () => { count.textContent = `${shipped} shipped, ${blocked} blocked`; };
-
-  const setMood = (m) => {
-    if (m === mood) return;
-    mood = m;
-    const bad = m === 'bad';
-    const colour = bad ? '#ff4a2e' : '#ffce2b';
-    $('face').setAttribute('stroke', colour);
-    $('lamp').setAttribute('fill', colour);
-    $('beam').setAttribute('fill', colour);
-    $('eyes').setAttribute('d', bad ? 'M858 184l18 9M942 184l-18 9' : 'M868 188v10M932 188v10');
-    $('mouth').setAttribute('d', bad ? 'M876 228q24-18 48 0' : m === 'good' ? 'M872 212q28 30 56 0' : 'M876 218q24 18 48 0');
-  };
-
-  const tick = (dt) => {
-    const lastX = items.length ? Math.min(...items.filter((p) => !p.fall).map((p) => p.x), Infinity) : Infinity;
-    // New builds join just out of view, so a pressed button shows its result quickly.
-    const start = scene.viewBox.baseVal.x - 60;
-    if (lastX - start >= GAP) add(start, queue.length ? queue.shift() : PATTERN[step++ % PATTERN.length]);
-
-    let open = false;
-    for (const p of items) {
-      if (p.fall) {
-        p.fall += 900 * dt;
-        p.y += p.fall * dt;
-        p.turn += 40 * dt;
-      } else {
-        p.x += SPEED * dt;
-        if (!p.seen && p.x >= GATE) { p.seen = true; setMood(p.bug ? 'bad' : 'good'); moodLeft = 1.5; }
-        if (p.bug && p.x >= TRAP) { p.x = TRAP; p.fall = 1; }
-      }
-      if (p.bug && p.x > TRAP - 24 && p.y < BELT + 110) open = true;
-      place(p);
+  const cases = [...document.querySelectorAll('[data-case]')];
+  for (const b of cases) b.onclick = () => {
+    for (const o of cases) o.setAttribute('aria-pressed', o === b);
+    for (const lane of document.querySelectorAll('[data-lane]')) {
+      const { at, pass, stop } = LANES[lane.dataset.lane], bad = lane.dataset.lane === b.dataset.case;
+      lane.classList.toggle('stopped', bad);
+      lane.querySelectorAll('li').forEach((li, i) => { li.className = !bad || i < at ? '' : i === at ? 'no' : 'off'; });
+      lane.querySelector('p').textContent = bad ? stop : pass;
     }
-    items = items.filter((p) => {
-      const out = p.y > BELT + 165, sent = p.x > TRUCK;
-      if (out) blocked++;
-      if (sent) shipped++;
-      if (out || sent) { p.el.remove(); tally(); }
-      return !(out || sent);
-    });
-
-    if (moodLeft > 0 && (moodLeft -= dt) <= 0) setMood('');
-    trap += ((open ? 80 : 0) - trap) * Math.min(1, dt * 14);
-    $('flapL').setAttribute('transform', `rotate(${trap.toFixed(1)} 1036 385)`);
-    $('flapR').setAttribute('transform', `rotate(${(-trap).toFixed(1)} 1160 385)`);
   };
-
-  const loop = (now) => {
-    const dt = Math.min((now - last) / 1000, 0.05);
-    last = now;
-    tick(dt);
-    frame = requestAnimationFrame(loop);
-  };
-  const sync = () => {
-    cancelAnimationFrame(frame);
-    pause.textContent = playing ? 'Pause' : 'Play';
-    if (playing && onScreen) { last = performance.now(); frame = requestAnimationFrame(loop); }
-  };
-  const send = (bug) => {
-    if (queue.length < 6) queue.push(bug);
-    if (!playing) { playing = true; sync(); }
-  };
-
-  fit();
-  layer.replaceChildren();
-  [[1225, 0], [990, 0], [755, 1], [520, 0], [285, 0], [50, 1]].forEach(([x, b]) => { add(x, b); place(items.at(-1)); });
-  tally();
-  $('send-good').onclick = () => send(0);
-  $('send-bug').onclick = () => send(1);
-  pause.onclick = () => { playing = !playing; sync(); };
-  addEventListener('resize', fit);
-  calm.addEventListener('change', () => { playing = !calm.matches; sync(); });
-  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(scene);
 
   /* ---------- QA Hub screens ---------- */
   const SHOTS = {
@@ -124,6 +38,21 @@
     $('hub-shot').src = `assets/qahub-${b.dataset.shot}.webp`;
     $('hub-shot').alt = alt;
     $('hub-say').textContent = say;
+  };
+
+  /* ---------- Data gate: which checks fail for each planted bug, taken from the project's own tests ---------- */
+  const CAUGHT = {
+    none: [], discount: ['amount'], repeat: ['amount', 'once'], drop: ['count', 'amount'], move: ['country'], cancel: ['daily'],
+  };
+  const bugs = [...document.querySelectorAll('[data-bug]')];
+  for (const b of bugs) b.onclick = () => {
+    const bad = CAUGHT[b.dataset.bug], n = bad.length;
+    for (const o of bugs) o.setAttribute('aria-pressed', o === b);
+    for (const li of document.querySelectorAll('[data-check]')) li.classList.toggle('no', bad.includes(li.dataset.check));
+    $('gate').classList.toggle('bad', n > 0);
+    $('verdict').innerHTML = n
+      ? `<b>Blocked</b><span>${n} check${n > 1 ? 's' : ''} failed. The old data stays in place.</span>`
+      : '<b>Published</b><span>Every check passed, so the new data goes out.</span>';
   };
 
   /* ---------- Framework picker ---------- */
