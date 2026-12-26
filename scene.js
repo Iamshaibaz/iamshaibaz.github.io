@@ -703,7 +703,7 @@ const build = () => {
   let dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 1.75);
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    tall = w <= 1000;
+    tall = w <= 1000 && !(h <= 500 && w > h); // a phone on its side is framed like a computer
     // Never more than about four million points, however large the screen.
     const ratio = Math.min(dpr, Math.sqrt((lite ? 8.5e5 : 4e6) / (w * h)));
     renderer.setPixelRatio(ratio);

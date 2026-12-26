@@ -294,6 +294,27 @@ footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap
 @media (max-width: 350px) {
   nav ul { font-size: 13px; }
 }
+/* A phone on its side: words on the left, the pipeline on the right, as on a computer. */
+@media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+  .view::after { background: linear-gradient(90deg, #070b14 38%, #070b14e6 46%, #070b1400 64%), linear-gradient(0deg, #070b14 0, #070b1400 20%); opacity: calc(1 - var(--first, 0) * 0.12); }
+  .view::before { display: block; }
+  .hero { min-height: 100svh; padding-top: 76px; padding-bottom: 24px; }
+  .hero .in { gap: 14px; }
+  .hero .in::before { display: none; }
+  .hero h1 { font-size: clamp(27px, 5.3vw, 50px); }
+  .hero .say { max-width: 48vw; }
+  .hero .what { font-size: 16px; line-height: 1.42; }
+  .hero .open { margin-top: 8px; font-size: 15px; white-space: nowrap; }
+  .hero .row { margin-top: 14px; flex-wrap: nowrap; }
+  .hero .btn { flex: none; padding: 0 14px; font-size: 15px; white-space: nowrap; }
+  .stop { align-items: center; padding-bottom: 0; min-height: 170vh; }
+  .stop > div { padding: 0; border: 0; border-radius: 0; background: none; }
+  .stop h2 { font-size: clamp(24px, 3.6vw, 34px); max-width: 42vw; }
+  .stop p { margin-top: 12px; font-size: 16px; max-width: 40vw; }
+}
+@media (max-width: 640px) and (max-height: 500px) and (orientation: landscape) {
+  .hero { padding-top: 112px; }
+}
 
 /* Motion. Everything stays readable without it. */
 @media (prefers-reduced-motion: no-preference) {
