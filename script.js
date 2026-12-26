@@ -24,12 +24,11 @@
     moving = on;
     document.documentElement.classList.toggle('still', !on);
     $('motion').textContent = on ? 'Pause motion' : 'Play motion';
+    ask();
     wake();
   };
   $('motion').onclick = () => setMotion(!moving);
   calm.addEventListener('change', () => setMotion(!calm.matches));
-
-  act($('stream'), startStream($('stream')));
 
   /* ---------- Portrait made of dots ---------- */
   {
@@ -111,6 +110,22 @@
   }
   once(document.querySelector('.orders'), () => document.querySelector('.orders').classList.add('go'));
 
+  /* ---------- Things that move with the scroll. --p goes from 0 (just in view) to 1 (settled) ---------- */
+  const movers = [...document.querySelectorAll('.band h2, .big, .stage, .app, .job, .gate, .stack > div, .repos li, .kit > div')];
+  let queued = false;
+  const follow = () => {
+    queued = false;
+    const tall = innerHeight;
+    const tops = movers.map((el) => el.getBoundingClientRect().top);
+    movers.forEach((el, i) => {
+      const p = moving ? Math.min(1, Math.max(0, (tall - tops[i]) / (tall * 0.42))) : 1;
+      if (el.p !== p) { el.p = p; el.style.setProperty('--p', (1 - (1 - p) ** 3).toFixed(3)); }
+    });
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(follow); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+
   /* ---------- App pictures lean towards the cursor ---------- */
   for (const el of document.querySelectorAll('.app .shot')) {
     el.onpointermove = (e) => {
@@ -121,24 +136,6 @@
     };
     el.onpointerleave = () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); };
   }
-
-  /* ---------- Release lanes ---------- */
-  const LANES = {
-    software: { at: 2, pass: 'Every test passed, so the build is released.', stop: 'Stopped at API tests. Nothing reaches customers.' },
-    data: { at: 2, pass: 'Every check passed, so the new data is published.', stop: 'Stopped at amounts. The old data stays in place.' },
-  };
-  const cases = [...document.querySelectorAll('[data-case]')];
-  for (const b of cases) b.onclick = () => {
-    for (const o of cases) o.setAttribute('aria-pressed', o === b);
-    for (const lane of document.querySelectorAll('[data-lane]')) {
-      const { at, pass, stop } = LANES[lane.dataset.lane], bad = lane.dataset.lane === b.dataset.case;
-      lane.classList.toggle('stopped', bad);
-      lane.querySelectorAll('li').forEach((li, i) => { li.className = !bad || i < at ? '' : i === at ? 'no' : 'off'; });
-      const dot = lane.querySelector('.pulse');
-      dot.replaceWith(dot.cloneNode());
-      lane.querySelector('p').textContent = bad ? stop : pass;
-    }
-  };
 
   /* ---------- QA Hub screens ---------- */
   const SAY = {

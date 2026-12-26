@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="modulepreload" href="vendor/three.module.min.js">
 </head>
 <body>
 <a class="skip" href="#work">Skip to my work</a>
@@ -36,21 +37,47 @@
 </nav>
 
 <main>
-<header class="hero" id="top">
-  <canvas id="stream" role="img" aria-label="Thousands of points stream through a checkpoint. They arrive scattered and leave in straight, even rows. The bad ones turn red and drop away."></canvas>
-  <div class="in">
-    <h1><span>Quality engineering</span> <span>for software and data</span></h1>
-    <div class="say">
-      <p class="what">I’m Shaibaz Mohammed, a Senior SDET and QA lead in Hyderabad, India. I’ve spent 7+ years building test automation and CI gates, and I now bring the same checks to data pipelines.</p>
-      <p class="open">Open to QA automation and data engineering</p>
-      <div class="row">
-        <a class="btn main" href="https://www.linkedin.com/in/iamshaibaz/">Message me on LinkedIn</a>
-        <a class="btn" href="https://github.com/Iamshaibaz">See my GitHub</a>
+<div class="journey" id="journey">
+  <div class="view">
+    <canvas id="scene" role="img" aria-label="A 3D pipeline. Code and data travel along two belts through automated tests, data cleaning and a quality gate. Good ones turn blue and reach the dashboards. Bad ones turn red and break apart at the gate."></canvas>
+    <ol class="rail" aria-label="Stops along the pipeline">
+      <li><a href="#stop-1">Source</a></li>
+      <li><a href="#stop-2">Tests</a></li>
+      <li><a href="#stop-3">Data</a></li>
+      <li><a href="#stop-4">Gate</a></li>
+      <li><a href="#stop-5">Release</a></li>
+    </ol>
+    <button class="motion" id="motion" type="button">Pause motion</button>
+  </div>
+  <header class="hero" id="top" data-stop>
+    <div class="in">
+      <h1><span>Quality engineering</span> <span>for software and data</span></h1>
+      <div class="say">
+        <p class="what">I’m Shaibaz Mohammed, a Senior SDET and QA lead in Hyderabad, India. I’ve spent 7+ years building test automation and CI gates, and I now bring the same checks to data pipelines.</p>
+        <p class="open">Open to QA automation and data engineering</p>
+        <div class="row">
+          <a class="btn main" href="https://www.linkedin.com/in/iamshaibaz/">Message me on LinkedIn</a>
+          <a class="btn" href="https://github.com/Iamshaibaz">See my GitHub</a>
+        </div>
       </div>
     </div>
-  </div>
-  <button class="motion" id="motion" type="button">Pause motion</button>
-</header>
+  </header>
+  <section class="stop" id="stop-1" data-stop aria-labelledby="stop-1-h">
+    <div><h2 id="stop-1-h">Code and data enter the line</h2><p>Developers push code. Shops, apps and suppliers send files. Both can carry mistakes, so both have to earn their way through.</p></div>
+  </section>
+  <section class="stop" id="stop-2" data-stop aria-labelledby="stop-2-h">
+    <div><h2 id="stop-2-h">Automated tests check every build</h2><p>Browser, API and load tests run by themselves on each build. At Zopsmart, 600+ API and backend tests run in parallel, and regression testing went from three days to one.</p></div>
+  </section>
+  <section class="stop" id="stop-3" data-stop aria-labelledby="stop-3-h">
+    <div><h2 id="stop-3-h">Messy data gets cleaned and counted</h2><p>Wrong dates and prices are rejected, duplicates are removed, and the totals must match the source files.</p></div>
+  </section>
+  <section class="stop" id="stop-4" data-stop aria-labelledby="stop-4-h">
+    <div><h2 id="stop-4-h">The gate stops anything that fails</h2><p>A failed test stops the build. A failed check keeps the old data in place. Nothing is released until the problem is fixed.</p></div>
+  </section>
+  <section class="stop" id="stop-5" data-stop aria-labelledby="stop-5-h">
+    <div><h2 id="stop-5-h">Only checked work reaches people</h2><p>New builds go live and reports update, each with a record of what was tested.</p></div>
+  </section>
+</div>
 
 <section class="band results" id="results" aria-label="Results">
   <div class="in">
@@ -68,24 +95,7 @@
 
 <section class="band" id="focus" aria-labelledby="focus-h">
   <div class="in">
-    <h2 id="focus-h">One method, two kinds of release</h2>
-    <div class="flow">
-      <div class="lane" data-lane="software">
-        <h3>Software release</h3>
-        <ol><li>Commit</li><li>UI tests</li><li>API tests</li><li>Load tests</li><li>Release</li></ol><i class="pulse" aria-hidden="true"></i>
-        <p aria-live="polite">Every test passed, so the build is released.</p>
-      </div>
-      <div class="lane stopped" data-lane="data">
-        <h3>Data release</h3>
-        <ol><li>Source files</li><li>Row counts</li><li class="no">Amounts</li><li class="off">History</li><li class="off">Publish</li></ol><i class="pulse" aria-hidden="true"></i>
-        <p aria-live="polite">Stopped at amounts. The old data stays in place.</p>
-      </div>
-      <div class="ask" role="group" aria-label="Pick what happens">
-        <button type="button" data-case="none" aria-pressed="false">All checks pass</button>
-        <button type="button" data-case="software" aria-pressed="false">An API test fails</button>
-        <button type="button" data-case="data" aria-pressed="true">A data check fails</button>
-      </div>
-    </div>
+    <h2 id="focus-h">What I do</h2>
     <div class="pair">
       <div>
         <h3>Quality engineering</h3>
@@ -343,7 +353,7 @@
 <footer><div class="in"><span>© 2026 Shaibaz Mohammed</span><a href="https://github.com/Iamshaibaz/iamshaibaz.github.io">Source for this site</a></div></footer>
 
 <script src="portrait.js"></script>
-<script src="stream.js"></script>
 <script src="script.js"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
