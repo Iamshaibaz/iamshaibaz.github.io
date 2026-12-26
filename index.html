@@ -3,437 +3,302 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shaibaz Mohammed, SDET Portfolio</title>
+<title>Shaibaz Mohammed, Senior SDET</title>
+<meta name="description" content="Senior SDET and QA lead in Hyderabad, India. UI, API, mobile and load test automation in Java and TypeScript, with CI quality gates that stop bad builds.">
+<link rel="canonical" href="https://iamshaibaz.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamshaibaz.github.io/">
+<meta property="og:title" content="Shaibaz Mohammed, Senior SDET">
+<meta property="og:description" content="I build the test systems that stop broken software from shipping.">
+<meta property="og:image" content="https://iamshaibaz.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2438e8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Layout idea: the portfolio reads like a test-run report. Summary strip first, then suites (projects), then logs (experience). */
-:root {
-  --bg: #f5f7f9;
-  --surface: #ffffff;
-  --ink: #14202b;
-  --muted: #5a6977;
-  --line: #dde3e9;
-  --accent: #1f5fbf;
-  --accent-soft: #e6eefa;
-  --pass: #17845a;
-  --pass-soft: #e3f4ec;
-  --display: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e151c; --surface: #151f29; --ink: #e4eaf0; --muted: #96a5b3; --line: #253341;
-    --accent: #6ea5f5; --accent-soft: #1a2c44; --pass: #4cc98f; --pass-soft: #14322a;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e151c; --surface: #151f29; --ink: #e4eaf0; --muted: #96a5b3; --line: #253341;
-  --accent: #6ea5f5; --accent-soft: #1a2c44; --pass: #4cc98f; --pass-soft: #14322a;
-  color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body { overflow-x: clip; }
-html { scrollbar-gutter: stable; }
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-h1, h2, h3 { font-family: var(--display); line-height: 1.2; text-wrap: balance; margin: 0; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-.mono { font-family: var(--mono); }
-
-/* Nav */
-nav { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
-nav .brand { font-family: var(--mono); font-weight: 600; font-size: 14px; color: var(--ink); }
-nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: 14px; }
-nav ul a { color: var(--muted); }
-nav ul a:hover { color: var(--ink); text-decoration: none; }
-@media (max-width: 640px) { nav ul { display: none; } }
-
-/* Hero */
-header.hero { padding: 64px 0 40px; }
-.hero .tag { font-family: var(--mono); font-size: 13px; color: var(--pass); background: var(--pass-soft); display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 4px; }
-.hero .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pass); }
-.hero h1 { font-size: clamp(34px, 5vw, 52px); font-weight: 700; margin-top: 18px; letter-spacing: -0.01em; }
-.hero .role { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); margin-top: 6px; font-weight: 500; }
-.hero p.lead { max-width: 65ch; font-size: 17px; margin: 22px 0 0; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.btn { font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-:root[data-theme="dark"] .btn.primary { color: #0e151c; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0e151c; } }
-.btn:hover { text-decoration: none; border-color: var(--accent); }
-
-/* Run summary */
-.run { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.run-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.run-head b { color: var(--pass); font-weight: 600; }
-.stats { display: grid; grid-template-columns: repeat(5, 1fr); }
-.stat { padding: 18px; border-right: 1px solid var(--line); }
-.stat:last-child { border-right: 0; }
-.stat .n { font-family: var(--mono); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.stat .l { font-size: 13px; color: var(--muted); line-height: 1.4; margin-top: 4px; }
-@media (max-width: 860px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .stat { border-bottom: 1px solid var(--line); }
-  .stat:nth-child(2n) { border-right: 0; }
-  .stat:last-child { grid-column: 1 / -1; border-bottom: 0; }
-}
-
-/* Sections */
-section { padding: 64px 0 0; }
-.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; }
-.sec-head .idx { font-family: var(--mono); font-size: 13px; color: var(--accent); }
-.sec-head h2 { font-size: 28px; font-weight: 700; }
-
-/* Projects */
-.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-@media (max-width: 760px) { .projects { grid-template-columns: 1fr; } }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-.card.feature { grid-column: 1 / -1; border-left: 4px solid var(--accent); }
-.card .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.card h3 { font-size: 20px; font-weight: 600; }
-.card dl { margin: 0; display: grid; grid-template-columns: 92px 1fr; gap: 6px 14px; font-size: 15px; }
-.card dt { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 3px; }
-.card dd { margin: 0; }
-@media (max-width: 480px) { .card dl { grid-template-columns: 1fr; } .card dt { padding-top: 6px; } }
-.result { display: flex; flex-wrap: wrap; gap: 8px; }
-.pill { font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 4px; background: var(--pass-soft); color: var(--pass); font-weight: 500; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
-.chip { font-family: var(--mono); font-size: 12px; padding: 3px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
-
-/* Architecture */
-.arch { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; overflow-x: auto; overflow-y: hidden; }
-.arch-grid { display: grid; grid-template-columns: 170px 1fr; gap: 10px 18px; min-width: 560px; padding: 4px 0; align-items: stretch; }
-.arch .layer { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; }
-.arch .boxes { display: flex; flex-wrap: wrap; gap: 8px; }
-.arch .box { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 8px 12px; font-size: 14px; }
-.arch .box b { font-weight: 600; }
-.arch .box span { display: block; font-size: 12px; color: var(--muted); }
-.arch .box.ci { border-color: var(--pass); background: var(--pass-soft); }
-.arch-note { font-size: 14px; color: var(--muted); margin: 18px 0 0; max-width: 70ch; }
-
-/* Experience */
-.timeline { display: grid; gap: 18px; }
-.job { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; grid-template-columns: 200px 1fr; gap: 20px; }
-@media (max-width: 700px) { .job { grid-template-columns: 1fr; gap: 10px; } }
-.job .when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.job .co { font-size: 15px; font-weight: 600; color: var(--ink); margin-top: 4px; font-family: var(--body); }
-.job h3 { font-size: 19px; font-weight: 600; }
-.job ul { margin: 10px 0 0; padding-left: 18px; }
-.job li { margin: 6px 0; }
-.job li::marker { color: var(--pass); }
-
-/* Skills */
-.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-@media (max-width: 700px) { .skills { grid-template-columns: 1fr; } }
-.skill-row { padding: 16px 20px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
-.skill-row:nth-child(odd) { border-right: 1px solid var(--line); }
-@media (max-width: 700px) { .skill-row:nth-child(odd) { border-right: 0; } .skill-row { grid-template-columns: 1fr; gap: 6px; } }
-.skill-row h3 { font-size: 13px; font-family: var(--mono); color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 3px; }
-
-/* Certs */
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-@media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
-.list { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 20px; }
-.list .item { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
-.list .item:last-child { border-bottom: 0; }
-.list .item .t { font-weight: 500; }
-.list .item .s { font-size: 14px; color: var(--muted); }
-.list .item .d { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
-
-/* Contact */
-.contact { margin: 64px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
-.contact h2 { font-size: 26px; }
-.contact p { margin: 6px 0 0; color: var(--muted); }
-.contact .addr { font-family: var(--mono); font-size: 14px; }
-footer { padding: 32px 0 40px; font-size: 13px; color: var(--muted); font-family: var(--mono); }
-
-/* Hover effects (motion only when the viewer allows it) */
-.card, .job, .btn, .chip, .pill, .stat, .arch .box, .skill-row, .list .item, nav ul a { transition-property: transform, box-shadow, border-color, background-color, color; transition-duration: 0s; }
-nav ul a { position: relative; }
-nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-nav ul a:hover::after { transform: scaleX(1); }
-.card:hover, .job:hover { border-color: var(--accent); box-shadow: 0 10px 28px -12px rgba(20, 40, 70, 0.28); }
-.card.feature:hover { border-left-color: var(--pass); }
-.card:hover h3, .job:hover h3 { color: var(--accent); }
-.chip:hover { background: var(--accent); color: var(--surface); }
-.pill:hover { background: var(--pass); color: var(--surface); }
-.btn:hover { box-shadow: 0 6px 16px -8px rgba(20, 40, 70, 0.35); }
-.stat:hover { background: var(--accent-soft); }
-.stat:hover .n { color: var(--accent); }
-.arch .box:hover { border-color: var(--accent); background: var(--accent-soft); }
-.arch .box.ci:hover { border-color: var(--pass); background: var(--pass-soft); box-shadow: 0 0 0 3px var(--pass-soft); }
-.skill-row:hover { background: var(--bg); }
-.skill-row:hover h3 { color: var(--accent); }
-.list .item:hover .t { color: var(--accent); }
-.run-head b { display: inline-block; }
-.run:hover .run-head b { color: var(--pass); }
-
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .card, .job, .btn, .chip, .pill, .stat, .arch .box, .skill-row, .list .item { transition-duration: 0.22s; transition-timing-function: ease-out; }
-  nav ul a::after { transition: transform 0.22s ease-out; }
-  .card h3, .job h3, .stat .n, .skill-row h3, .list .item .t { transition: color 0.22s ease-out; }
-  .card:hover, .job:hover { transform: translateY(-4px); }
-  .btn:hover { transform: translateY(-2px); }
-  .chip:hover, .pill:hover { transform: translateY(-1px) scale(1.05); }
-  .list .item:hover { transform: translateX(4px); }
-  .hero .tag::before { animation: blink 2s ease-in-out infinite; }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700;800&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#work">Skip to my work</a>
 
-<nav>
-  <div class="wrap">
-    <span class="brand">shaibaz.mohammed</span>
+<nav aria-label="Main">
+  <div class="in">
+    <a class="name" href="#top"><img src="assets/favicon.svg" alt="" width="30" height="30">Shaibaz Mohammed</a>
     <ul>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#framework">Framework</a></li>
-      <li><a href="#experience">Experience</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#code">Code</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<main class="wrap">
-  <header class="hero">
-    <span class="tag">Open to Senior SDET and QA Automation Lead roles</span>
-    <h1>Shaibaz Mohammed</h1>
-    <div class="role">Senior SDET &middot; QA Automation Lead &middot; Hyderabad, India</div>
-    <p class="lead">I design UI and API automation frameworks in Java, REST Assured, Selenium and TestNG, wire them into CI/CD with quality gates that stop bad builds, and lead QA teams through strategy, planning and release. Across Zopsmart and Amazon I have built more than 1,600 automated tests and cut a three-day regression cycle down to one.</p>
-    <div class="links">
-      <a class="btn primary" href="https://github.com/Iamshaibaz">GitHub</a>
-      <a class="btn" href="https://linkedin.com/in/iamshaibaz">LinkedIn</a>
-      <a class="btn" href="#contact">Contact</a>
-    </div>
-  </header>
-
-  <div class="run" aria-label="Career summary">
-    <div class="run-head">
-      <span>career-run &middot; Jul 2019 &rarr; present</span>
-      <span><b>&#10003; all suites passed</b></span>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="n">1,600+</div><div class="l">automated UI, API and backend tests built</div></div>
-      <div class="stat"><div class="n">3d &rarr; 1d</div><div class="l">regression cycle at Zopsmart</div></div>
-      <div class="stat"><div class="n">3</div><div class="l">products with frameworks I architected</div></div>
-      <div class="stat"><div class="n">2,000</div><div class="l">concurrent users in JMeter load tests</div></div>
-      <div class="stat"><div class="n">6</div><div class="l">QA engineers led across products</div></div>
+<main>
+<header class="hero on-blue" id="top">
+  <div class="say">
+    <h1>I stop broken builds from shipping</h1>
+    <p class="what">I’m Shaibaz, a Senior SDET and QA lead in Hyderabad, India. For 7+ years I’ve built test automation for web, API and mobile, and the CI gates that act on it.</p>
+    <p class="open">Open to Senior SDET and QA Automation Lead roles</p>
+    <div class="row">
+      <a class="btn main" href="https://www.linkedin.com/in/iamshaibaz/">Message me on LinkedIn</a>
+      <a class="btn" href="https://github.com/Iamshaibaz">See my GitHub</a>
     </div>
   </div>
 
-  <section id="projects">
-    <div class="sec-head"><span class="idx">01</span><h2>Featured projects</h2></div>
-    <div class="projects">
+  <svg class="scene" id="scene" viewBox="0 0 1440 560" role="img" aria-label="A factory conveyor belt. Builds ride through a quality gate: good ones go on to a delivery truck, and ones with a bug drop through a trapdoor into a bin.">
+    <defs>
+      <linearGradient id="glass" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue-3)"/><stop offset="1" stop-color="var(--blue-2)"/></linearGradient>
+      <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9deff"/></linearGradient>
+      <g id="parcel">
+        <rect x="-48" y="-80" width="96" height="80" rx="7" fill="#ffce2b"/>
+        <path d="M-48-73a7 7 0 0 1 7-7h13V0h-13a7 7 0 0 1-7-7z" fill="#e6a90c"/>
+        <path d="M-41-80h82a7 7 0 0 1 7 7v7h-96v-7a7 7 0 0 1 7-7z" fill="#ffe27a"/>
+        <rect x="-9" y="-80" width="18" height="32" fill="#fff6d2"/>
+        <path d="M14-17h22M14-26h14" stroke="#10123a" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      </g>
+      <g id="bug">
+        <use href="#parcel"/>
+        <g transform="translate(2 -82)">
+          <path d="M-20-6l-13 7M-22-15l-15-3M-18-24l-12-10M20-6l13 7M22-15l15-3M18-24l12-10" stroke="#10123a" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M-7-38q-4-13-14-14M7-38q4-13 14-14" fill="none" stroke="#10123a" stroke-width="4" stroke-linecap="round"/>
+          <circle cy="-33" r="13" fill="#10123a"/>
+          <ellipse cy="-15" rx="24" ry="20" fill="#ff4a2e"/>
+          <path d="M0-35a24 20 0 0 0 0 40z" fill="#cf2f16"/>
+          <path d="M0-35v40" stroke="#10123a" stroke-width="3.5"/>
+          <circle cx="-11" cy="-20" r="4.5" fill="#10123a"/><circle cx="11" cy="-20" r="4.5" fill="#10123a"/><circle cx="-10" cy="-7" r="3.6" fill="#10123a"/><circle cx="10" cy="-7" r="3.6" fill="#10123a"/>
+          <circle cx="-5" cy="-37" r="3" fill="#fff"/><circle cx="5" cy="-37" r="3" fill="#fff"/>
+        </g>
+      </g>
+    </defs>
 
-      <article class="card feature">
-        <div class="meta"><span>Zopsmart</span><span>2021 &ndash; Present</span><span>Role: Framework architect, QA lead</span></div>
-        <h3>Unified UI and API automation framework for 3 products</h3>
-        <dl>
-          <dt>Problem</dt><dd>Three products ran regression mostly by hand. A full cycle took three days and slowed every release.</dd>
-          <dt>Approach</dt><dd>Built one framework in Java, REST Assured and TestNG. UI tests use the Page Object Model; the API layer is a client built on request specifications, POJO serialization and Builder-based payloads. A ThreadLocal WebDriver makes parallel runs thread-safe, and shared utilities use OOP, Collections and Streams.</dd>
-          <dt>Result</dt><dd><div class="result"><span class="pill">600+ API and backend tests</span><span class="pill">Regression 3 days &rarr; 1 day</span><span class="pill">Parallel execution</span></div></dd>
-        </dl>
-        <div class="chips"><span class="chip">Java</span><span class="chip">REST Assured</span><span class="chip">TestNG</span><span class="chip">Selenium</span><span class="chip">POM</span><span class="chip">Builder</span><span class="chip">ThreadLocal</span></div>
-      </article>
+    <!-- back wall: tall windows and pipework -->
+    <g fill="url(#glass)">
+      <path d="M690 400V170a62 62 0 0 1 124 0v230z"/><path d="M858 400V110a72 72 0 0 1 144 0v290z"/><path d="M1046 400V80a80 80 0 0 1 160 0v320z"/><path d="M1250 400V100a88 88 0 0 1 176 0v300z"/>
+    </g>
+    <path d="M752 108v292M690 210h124M690 300h124M930 38v362M858 160h144M858 270h144M1126 0v400M1046 130h160M1046 250h160M1338 0v400M1250 130h176M1250 250h176" stroke="var(--blue)" stroke-width="7"/>
+    <path d="M0 462H1440V560H0z" fill="var(--blue-deep)"/>
 
-      <article class="card">
-        <div class="meta"><span>Zopsmart</span><span>Role: CI/CD owner</span></div>
-        <h3>CI quality gates on AWS CodePipeline and Jenkins</h3>
-        <dl>
-          <dt>Problem</dt><dd>Failing builds could still move forward, and test results were hard to find.</dd>
-          <dt>Approach</dt><dd>Ran every suite inside AWS CodePipeline, CodeBuild and Jenkins, added gates that block a build when tests fail, and published an HTML report for each run.</dd>
-          <dt>Result</dt><dd><div class="result"><span class="pill">Failing builds blocked</span><span class="pill">Report on every run</span></div></dd>
-        </dl>
-        <div class="chips"><span class="chip">AWS CodePipeline</span><span class="chip">CodeBuild</span><span class="chip">Jenkins</span><span class="chip">Maven</span></div>
-      </article>
+    <!-- belt -->
+    <path d="M90 408v96M330 408v96M570 408v96M760 408v96M1200 408v96" stroke="#0d1470" stroke-width="16"/>
+    <path d="M-20 380H1036v34H-20z" fill="#0d1244"/><path d="M1160 380H1330v34H1160z" fill="#0d1244"/>
+    <path d="M-20 380H1036v7H-20zM1160 380H1330v7H1160z" fill="#5b6bff"/>
+    <g id="rollers" stroke="#8e9bff" stroke-width="22" stroke-linecap="round" stroke-dasharray="0 44"><path d="M0 401H1030"/><path d="M1176 401H1330"/></g>
+    <!-- trapdoor -->
+    <g id="flapL"><rect x="1036" y="380" width="62" height="11" rx="4" fill="#ffce2b"/></g>
+    <g id="flapR"><rect x="1098" y="380" width="62" height="11" rx="4" fill="#ffce2b"/></g>
 
-      <article class="card">
-        <div class="meta"><span>Fintech</span><span>Role: Designer and developer</span></div>
-        <h3>UPI transaction API automation</h3>
-        <dl>
-          <dt>Problem</dt><dd>UPI payment APIs needed repeatable checks on authentication and request integrity.</dd>
-          <dt>Approach</dt><dd>Built a Java and REST Assured framework that automates the payment flows and checks secure authentication and HTTP header validation on each call.</dd>
-          <dt>Result</dt><dd><div class="result"><span class="pill">Auth and header checks automated</span></div></dd>
-        </dl>
-        <div class="chips"><span class="chip">Java</span><span class="chip">REST Assured</span><span class="chip">TestNG</span><span class="chip">API security</span></div>
-      </article>
+    <!-- inside of the gate -->
+    <rect x="800" y="226" width="200" height="154" fill="#0d1244"/>
+    <path id="beam" d="M900 226l-56 154h112z" fill="#ffce2b" opacity=".28"/>
+    <ellipse cx="1098" cy="470" rx="62" ry="12" fill="#080b3c"/>
 
-      <article class="card">
-        <div class="meta"><span>Zopsmart</span><span>Role: Performance tester</span></div>
-        <h3>Performance, load and stress testing</h3>
-        <dl>
-          <dt>Problem</dt><dd>The team needed to know how services held up under peak traffic before release.</dd>
-          <dt>Approach</dt><dd>Designed JMeter load, stress and performance scenarios that simulate real user journeys at increasing concurrency.</dd>
-          <dt>Result</dt><dd><div class="result"><span class="pill">Up to 2,000 concurrent users</span></div></dd>
-        </dl>
-        <div class="chips"><span class="chip">JMeter</span><span class="chip">Load</span><span class="chip">Stress</span></div>
-      </article>
+    <g id="parcels">
+      <use href="#parcel" transform="translate(170 380)"/><use href="#bug" transform="translate(450 380)"/><use href="#parcel" transform="translate(690 380)"/><use href="#parcel" transform="translate(1225 380)"/>
+    </g>
 
-      <article class="card">
-        <div class="meta"><span>Open source</span><span>GitHub</span></div>
-        <h3>Java Selenium BDD framework</h3>
-        <dl>
-          <dt>What</dt><dd>A public automation framework with Selenium WebDriver, Cucumber and Maven, written so QA, developers and product owners can read the same Gherkin scenarios.</dd>
-          <dt>Code</dt><dd><a href="https://github.com/Iamshaibaz">github.com/Iamshaibaz</a></dd>
-        </dl>
-        <div class="chips"><span class="chip">Selenium</span><span class="chip">Cucumber</span><span class="chip">Maven</span><span class="chip">BDD</span></div>
-      </article>
+    <!-- bin for blocked builds -->
+    <path d="M1032 470h132l-12 82a8 8 0 0 1-8 7h-92a8 8 0 0 1-8-7z" fill="#ff4a2e"/><path d="M1032 470h36l6 89h-22a8 8 0 0 1-8-7z" fill="#cf2f16"/><rect x="1024" y="462" width="148" height="15" rx="7" fill="#ff8a75"/>
+    <text x="1106" y="522" text-anchor="middle" font-family="Funnel Display, sans-serif" font-weight="700" font-size="21" fill="#10123a">Blocked</text>
 
-      <article class="card">
-        <div class="meta"><span>Amazon</span><span>2019 &ndash; 2021</span></div>
-        <h3>Test infrastructure and results dashboards</h3>
-        <dl>
-          <dt>Problem</dt><dd>Several teams needed continuous quality checks and a clear view of regression status.</dd>
-          <dt>Approach</dt><dd>Built 1,000+ Selenium and Java tests, set up execution environments on AWS EC2, S3, Lambda and RDS, and fed results into dashboards inside engineering workflows.</dd>
-          <dt>Result</dt><dd><div class="result"><span class="pill">1,000+ automated tests</span><span class="pill">Dashboards for 3 teams</span></div></dd>
-        </dl>
-        <div class="chips"><span class="chip">Selenium</span><span class="chip">Java</span><span class="chip">AWS</span></div>
-      </article>
+    <!-- gate -->
+    <path d="M764 420V130a34 34 0 0 1 34-34h204a34 34 0 0 1 34 34v290h-40V248a14 14 0 0 0-14-14H818a14 14 0 0 0-14 14v172z" fill="url(#steel)"/>
+    <path d="M764 420V130a34 34 0 0 1 34-34h12a34 34 0 0 0-26 34v290z" fill="#aab4f5"/>
+    <rect x="764" y="412" width="40" height="12" fill="#10123a"/><rect x="996" y="412" width="40" height="12" fill="#10123a"/>
+    <rect x="816" y="118" width="168" height="96" rx="18" fill="#10123a"/>
+    <g id="face" transform="translate(0 -38)" stroke="#ffce2b" stroke-width="9" stroke-linecap="round" fill="none"><path id="eyes" d="M868 188v10M932 188v10"/><path id="mouth" d="M876 218q24 18 48 0"/></g>
+    <rect x="872" y="80" width="56" height="16" rx="5" fill="#10123a"/><path id="lamp" d="M880 80v-10a20 20 0 0 1 40 0v10z" fill="#ffce2b"/>
 
-      <article class="card">
-        <div class="meta"><span>E-commerce catalog</span></div>
-        <h3>Items curation data validation</h3>
-        <dl>
-          <dt>What</dt><dd>Validated and enriched supplier-provided item attributes so catalog data stayed complete and accurate before it reached customers.</dd>
-        </dl>
-        <div class="chips"><span class="chip">Data validation</span><span class="chip">SQL</span></div>
-      </article>
+    <!-- truck -->
+    <path d="M1300 206h180v232h-180z" fill="url(#steel)"/><path d="M1300 206h180v26h-180z" fill="#fff"/><path d="M1300 206h16v232h-16z" fill="#aab4f5"/>
+    <path d="M1292 436h190v18h-190z" fill="#10123a"/><circle cx="1372" cy="462" r="37" fill="#10123a"/><circle cx="1372" cy="462" r="15" fill="#d9deff"/>
+    <path d="M1352 318l20 20 36-42" fill="none" stroke="#2438e8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
 
-      <article class="card">
-        <div class="meta"><span>Robotics</span></div>
-        <h3>Scout robot testing</h3>
-        <dl>
-          <dt>What</dt><dd>Tested scout robots across many scenarios, validated their JSON and XML output, and delivered reports the engineering team could act on.</dd>
-        </dl>
-        <div class="chips"><span class="chip">JSON</span><span class="chip">XML</span><span class="chip">Scenario testing</span></div>
-      </article>
+  <div class="play" role="group" aria-label="Send a build down the belt">
+    <span class="lead">Send a</span>
+    <button class="btn" id="send-good" type="button"><span class="dot"></span>good build</button>
+    <button class="btn" id="send-bug" type="button"><span class="dot bad"></span>buggy build</button>
+    <button class="btn" id="pause" type="button">Pause</button>
+    <span id="count"></span>
+  </div>
+</header>
 
-    </div>
-  </section>
-
-  <section id="framework">
-    <div class="sec-head"><span class="idx">02</span><h2>How my frameworks are built</h2></div>
-    <div class="arch">
-      <div class="arch-grid">
-        <div class="layer">Tests</div>
-        <div class="boxes">
-          <div class="box"><b>UI suites</b><span>TestNG / Cucumber</span></div>
-          <div class="box"><b>API suites</b><span>REST Assured</span></div>
-          <div class="box"><b>Backend checks</b><span>SQL validation</span></div>
-          <div class="box"><b>Load tests</b><span>JMeter</span></div>
-        </div>
-        <div class="layer">Abstractions</div>
-        <div class="boxes">
-          <div class="box"><b>Page Objects</b><span>one class per screen</span></div>
-          <div class="box"><b>API client</b><span>request specs + POJOs</span></div>
-          <div class="box"><b>Payload builders</b><span>Builder pattern</span></div>
-          <div class="box"><b>Test data</b><span>data-driven providers</span></div>
-        </div>
-        <div class="layer">Core</div>
-        <div class="boxes">
-          <div class="box"><b>Driver manager</b><span>Factory + ThreadLocal</span></div>
-          <div class="box"><b>Config</b><span>Singleton, per environment</span></div>
-          <div class="box"><b>Utilities</b><span>Collections, Streams</span></div>
-          <div class="box"><b>Reporting</b><span>HTML report per run</span></div>
-        </div>
-        <div class="layer">Pipeline</div>
-        <div class="boxes">
-          <div class="box ci"><b>Jenkins / AWS CodePipeline</b><span>parallel run &rarr; quality gate &rarr; publish report</span></div>
-        </div>
-      </div>
-      <p class="arch-note">Each layer only talks to the one below it, so a UI change touches one page object and a new endpoint touches one client method. Thread-safe drivers let the same suite run in parallel on a laptop or in CI.</p>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="sec-head"><span class="idx">03</span><h2>Experience</h2></div>
-    <div class="timeline">
-      <article class="job">
-        <div><div class="when">Dec 2021 &ndash; Present</div><div class="co">Zopsmart</div><div class="when">Bengaluru</div></div>
-        <div>
-          <h3>SDET &middot; QA Lead</h3>
-          <ul>
-            <li>Architected UI and API automation frameworks for 3 products with Java, REST Assured and TestNG.</li>
-            <li>Built 600+ automated API and backend tests, cutting the regression cycle from 3 days to 1 day.</li>
-            <li>Implemented thread-safe parallel execution with ThreadLocal WebDriver and TestNG.</li>
-            <li>Integrated suites into AWS CodePipeline, CodeBuild and Jenkins with quality gates and per-run HTML reports.</li>
-            <li>Led a 6-member QA team: test strategy, requirements analysis and sprint planning.</li>
-            <li>Ran JMeter performance, load and stress tests at up to 2,000 concurrent users.</li>
-            <li>Introduced BDD with Cucumber, improving collaboration between QA, development and product.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="job">
-        <div><div class="when">Jul 2019 &ndash; Jun 2021</div><div class="co">Amazon</div><div class="when">Hyderabad</div></div>
-        <div>
-          <h3>Test Automation Engineer</h3>
-          <ul>
-            <li>Developed and maintained 1,000+ automated tests with Selenium and Java.</li>
-            <li>Built scalable test environments on AWS EC2, S3, Lambda and RDS.</li>
-            <li>Integrated automated testing and reporting into engineering workflows for continuous feedback.</li>
-            <li>Created test-result dashboards used by 3 engineering teams.</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="sec-head"><span class="idx">04</span><h2>Skills</h2></div>
-    <div class="skills">
-      <div class="skill-row"><h3>Languages</h3><div class="chips"><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">SQL</span></div></div>
-      <div class="skill-row"><h3>UI automation</h3><div class="chips"><span class="chip">Selenium WebDriver</span><span class="chip">Appium</span><span class="chip">Cucumber</span></div></div>
-      <div class="skill-row"><h3>API testing</h3><div class="chips"><span class="chip">REST Assured</span><span class="chip">Postman</span></div></div>
-      <div class="skill-row"><h3>Test runners</h3><div class="chips"><span class="chip">TestNG</span><span class="chip">JUnit</span></div></div>
-      <div class="skill-row"><h3>Patterns</h3><div class="chips"><span class="chip">Page Object Model</span><span class="chip">Factory</span><span class="chip">Singleton</span><span class="chip">Builder</span><span class="chip">Data-driven</span><span class="chip">ThreadLocal</span></div></div>
-      <div class="skill-row"><h3>Performance</h3><div class="chips"><span class="chip">JMeter</span><span class="chip">Load</span><span class="chip">Stress</span></div></div>
-      <div class="skill-row"><h3>CI/CD</h3><div class="chips"><span class="chip">Jenkins</span><span class="chip">AWS CodePipeline</span><span class="chip">AWS CodeBuild</span><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">Git</span></div></div>
-      <div class="skill-row"><h3>Cloud and data</h3><div class="chips"><span class="chip">AWS EC2</span><span class="chip">S3</span><span class="chip">Lambda</span><span class="chip">RDS</span><span class="chip">MySQL</span></div></div>
-      <div class="skill-row"><h3>Build tools</h3><div class="chips"><span class="chip">Maven</span><span class="chip">Gradle</span><span class="chip">Linux</span></div></div>
-      <div class="skill-row"><h3>Leadership</h3><div class="chips"><span class="chip">Test strategy</span><span class="chip">Test planning</span><span class="chip">Defect triage</span><span class="chip">Mentoring</span><span class="chip">Agile/Scrum</span></div></div>
-    </div>
-  </section>
-
-  <section id="credentials">
-    <div class="sec-head"><span class="idx">05</span><h2>Certifications and education</h2></div>
-    <div class="two">
-      <div class="list">
-        <div class="item"><div><div class="t">Certified ServiceNow Administrator</div><div class="s">ServiceNow</div></div><div class="d">Jul 2024</div></div>
-        <div class="item"><div><div class="t">Performance Testing with JMeter</div><div class="s">Udemy</div></div><div class="d">Jul 2024</div></div>
-        <div class="item"><div><div class="t">AWS Solutions Architect and Developer Associate</div><div class="s">A Cloud Guru</div></div><div class="d">Jan 2023</div></div>
-      </div>
-      <div class="list">
-        <div class="item"><div><div class="t">B.Tech, Computer Science and Engineering</div><div class="s">JNTUH, Hyderabad</div></div><div class="d">2015 &ndash; 2019</div></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="contact" id="contact">
+<section class="band on-yellow results" aria-labelledby="results-h">
+  <div class="in">
     <div>
-      <h2>Let&rsquo;s talk quality</h2>
-      <p>Open to Senior SDET and QA Automation Lead roles, in Hyderabad or remote.</p>
+      <h2 id="results-h">Regression testing went from three days to one</h2>
+      <div class="days">
+        <div><span>Before</span><ol><li>Day 1</li><li>Day 2</li><li>Day 3</li></ol></div>
+        <div class="now"><span>After</span><ol><li>Day 1</li></ol></div>
+      </div>
     </div>
-    <div class="links" style="margin-top:0">
-      <a class="btn primary" href="https://linkedin.com/in/iamshaibaz">Message me on LinkedIn</a>
-      <a class="btn" href="https://github.com/Iamshaibaz">GitHub</a>
+    <dl class="figs">
+      <div><dt>1,600+</dt><dd>automated UI, API and backend tests built at Zopsmart and Amazon</dd></div>
+      <div><dt>2,000</dt><dd>concurrent users simulated in load tests</dd></div>
+      <div><dt>6</dt><dd>people in the QA team I lead</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band plain" id="work" aria-labelledby="work-h">
+  <div class="in">
+    <h2 id="work-h">Where I’ve done it</h2>
+
+    <article class="job">
+      <div>
+        <h3>Zopsmart</h3>
+        <p class="role">SDET and QA lead</p>
+        <p class="when">Dec 2021 to present<br>Bengaluru</p>
+      </div>
+      <div class="did">
+        <div class="wide">
+          <h3>One test framework for three products</h3>
+          <p>Regression was mostly manual and slowed every release. I designed a shared UI and API framework in Java, REST Assured, Selenium and TestNG, with <strong>600+ API and backend tests</strong> that run in parallel, each thread with its own browser.</p>
+        </div>
+        <div><h3>Gates that block bad builds</h3><p>Failing builds could still move forward. Now every suite runs in AWS CodePipeline, CodeBuild and Jenkins, a failed test stops the build, and each run publishes an HTML report.</p></div>
+        <div><h3>Load and stress testing</h3><p>JMeter scenarios that follow real user journeys at rising concurrency, so the team knows how services hold up before release.</p></div>
+        <div><h3>Leading the QA team</h3><p>Test strategy, requirements analysis and sprint planning across products.</p></div>
+        <div><h3>Tests everyone can read</h3><p>Brought in BDD with Cucumber, so QA, developers and product owners work from the same scenarios.</p></div>
+      </div>
+    </article>
+
+    <article class="job">
+      <div>
+        <h3>Amazon</h3>
+        <p class="role">Test automation engineer</p>
+        <p class="when">Jul 2019 to Jun 2021<br>Hyderabad</p>
+      </div>
+      <div class="did">
+        <div><h3>1,000+ Selenium tests</h3><p>Built and maintained in Java, and wired into engineering workflows for continuous feedback.</p></div>
+        <div><h3>Test environments on AWS</h3><p>Scalable execution on EC2, S3, Lambda and RDS, with result dashboards used by three engineering teams.</p></div>
+      </div>
+    </article>
+
+    <article class="job">
+      <div><h3>Other projects</h3></div>
+      <div class="did">
+        <div class="wide"><h3>UPI payment API automation</h3><p>A Java and REST Assured framework that runs payment flows and checks authentication and HTTP headers on every call.</p></div>
+        <div><h3>Scout robot testing</h3><p>Tested robots across many scenarios, validated their JSON and XML output, and reported findings engineers could act on.</p></div>
+        <div><h3>Catalogue data checks</h3><p>Validated and enriched supplier item data for e-commerce, so it was complete and accurate before customers saw it.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band fw plain" aria-labelledby="fw-h">
+  <div class="in">
+    <h2 id="fw-h">When something changes, one part changes</h2>
+    <p class="lede">This is how I lay out a framework. Each layer only talks to the one below it. Pick a change to see what it touches.</p>
+    <div class="ask" role="group" aria-label="Pick a change">
+      <button type="button" data-hit="page" aria-pressed="true">A button moves</button>
+      <button type="button" data-hit="api" aria-pressed="false">An endpoint changes</button>
+      <button type="button" data-hit="config" aria-pressed="false">We add an environment</button>
+      <button type="button" data-hit="driver" aria-pressed="false">Tests must run in parallel</button>
+      <button type="button" data-hit="ci" aria-pressed="false">A test fails</button>
+    </div>
+    <p class="why" id="why" aria-live="polite">Only that screen’s page object is updated. The UI tests that use it stay as they are.</p>
+    <div class="stack">
+      <div><h3>Tests</h3><p><b>UI suites</b>TestNG, Cucumber</p><p><b>API suites</b>REST Assured</p><p><b>Backend checks</b>SQL validation</p><p><b>Load tests</b>JMeter</p></div>
+      <div><h3>Building blocks</h3><p data-part="page" class="hit"><b>Page objects</b>One class per screen</p><p data-part="api"><b>API client</b>Request specs, POJOs</p><p><b>Payload builders</b>Builder pattern</p><p><b>Test data</b>Data-driven providers</p></div>
+      <div><h3>Core</h3><p data-part="driver"><b>Driver manager</b>Factory, ThreadLocal</p><p data-part="config"><b>Config</b>One per environment</p><p><b>Utilities</b>Collections, Streams</p><p><b>Reporting</b>HTML report per run</p></div>
+      <div><h3>Pipeline</h3><p class="full" data-part="ci"><b>Jenkins and AWS CodePipeline</b>Run in parallel, check the quality gate, publish the report</p></div>
     </div>
   </div>
+</section>
+
+<section class="band on-blue" id="apps" aria-labelledby="apps-h">
+  <div class="in">
+    <h2 id="apps-h">Desktop apps I build for myself</h2>
+    <p class="lede">Small Python tools for Linux, all public on GitHub. If my own computer annoys me, I fix it.</p>
+    <div class="apps">
+      <div class="col">
+      <article class="app">
+        <a class="shot" href="https://github.com/Iamshaibaz/pulse"><img src="assets/pulse.webp" width="920" height="800" alt="Pulse showing live processor and memory graphs in dark mode"></a>
+        <h3><a href="https://github.com/Iamshaibaz/pulse">Pulse</a></h3>
+        <p>A live system monitor for Linux and macOS. See what each part of the computer is doing, which apps are using it, and what it’s made of. Built with GTK 4 and libadwaita.</p>
+      </article>
+      <div class="more">
+        <div><h3><a href="https://github.com/Iamshaibaz/camview">CamView</a></h3><p>Watch your camera live, take photos and record video.</p></div>
+        <div><h3><a href="https://github.com/Iamshaibaz/edit-pdf">Edit-PDF</a></h3><p>Change text, highlight, erase, and reorder pages in a PDF.</p></div>
+        <div><h3><a href="https://github.com/Iamshaibaz/quicknote">QuickNote</a></h3><p>Notes in the system tray, with tabs, search and reminders.</p></div>
+        <div><h3><a href="https://github.com/Iamshaibaz/glimpse">Glimpse</a></h3><p>A small, fast image viewer driven from the keyboard.</p></div>
+      </div>
+      </div>
+      <div class="col">
+        <article class="app">
+          <a class="shot" href="https://github.com/Iamshaibaz/findall"><img src="assets/findall.webp" width="1120" height="640" alt="FindAll listing files that contain the word invoice, with the matching line under each"></a>
+          <h3><a href="https://github.com/Iamshaibaz/findall">FindAll</a></h3>
+          <p>Search that keeps up with your typing, by file name or inside files, including PDF and Word.</p>
+        </article>
+        <article class="app">
+          <a class="shot" href="https://github.com/Iamshaibaz/freespace"><img src="assets/freespace.webp" width="1100" height="780" loading="lazy" alt="FreeSpace listing the biggest files on a disk with a size bar for each"></a>
+          <h3><a href="https://github.com/Iamshaibaz/freespace">FreeSpace</a></h3>
+          <p>Shows what’s eating your disk, biggest first, and moves what you don’t need to the Trash.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band plain" id="code" aria-labelledby="code-h">
+  <div class="in">
+    <h2 id="code-h">Test code you can read</h2>
+    <p class="lede">My day job’s code is private. These public repositories show how I write tests.</p>
+    <ul class="repos">
+      <li><h3><a href="https://github.com/Iamshaibaz/saucedemo-e2e-tests">Playwright, web and API</a></h3><p>Shop login, inventory and cart flows, plus a booking API taken from create to delete. Logs in once and shares the session. Runs on GitHub Actions.</p><p class="with">TypeScript, Playwright</p></li>
+      <li><h3><a href="https://github.com/Iamshaibaz/api-automation-framework">API automation framework</a></h3><p>Full booking lifecycle, malformed requests, bad logins and JSON schema checks. Every test makes its own data and cleans up after itself.</p><p class="with">Java, REST Assured, JUnit 5, Docker</p></li>
+      <li><h3><a href="https://github.com/Iamshaibaz/mobile-automation-framework">Mobile automation framework</a></h3><p>Login, cart and checkout on a demo Android app, built on page objects.</p><p class="with">Java, Appium, TestNG, Docker</p></li>
+      <li><h3><a href="https://github.com/Iamshaibaz/Java_Selenium_BDD_Framework">Selenium BDD framework</a></h3><p>Browser tests written as plain-English Cucumber scenarios.</p><p class="with">Java, Selenium, Cucumber, Maven</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band skills plain" id="skills" aria-labelledby="skills-h">
+  <div class="in">
+    <h2 id="skills-h">What I work with</h2>
+    <div class="kit">
+      <div><h3>Languages</h3><p>Java, JavaScript, TypeScript, Python, SQL, Node.js, Spring Boot</p></div>
+      <div><h3>Web and mobile testing</h3><p>Selenium, Playwright, Cypress, Appium, Robot Framework, BrowserStack, Selenium Grid</p></div>
+      <div><h3>API testing</h3><p>REST Assured, Karate, Postman, Newman, SoapUI, WireMock, Swagger</p></div>
+      <div><h3>Runners and BDD</h3><p>TestNG, JUnit 5, Cucumber, Mocha, Jest, Vitest</p></div>
+      <div><h3>Performance and security</h3><p>JMeter, Burp Suite, Charles Proxy, Fiddler</p></div>
+      <div><h3>CI/CD</h3><p>Jenkins, GitHub Actions, GitLab CI/CD, AWS CodePipeline, Azure DevOps, Harness, SonarQube</p></div>
+      <div><h3>Cloud and containers</h3><p>AWS, Azure, Docker, Kubernetes, Rancher, Nginx, Linux</p></div>
+      <div><h3>Data and messaging</h3><p>PostgreSQL, MySQL, MongoDB, Redis, Cassandra, Neo4j, Kafka</p></div>
+      <div><h3>Reporting and monitoring</h3><p>Allure, Extent Reports, TestRail, Zephyr, Dynatrace, Splunk, Kibana</p></div>
+      <div><h3>Design patterns</h3><p>Page Object Model, Factory, Singleton, Builder, data-driven, ThreadLocal</p></div>
+      <div><h3>Leadership</h3><p>Test strategy and planning, defect triage, mentoring, Agile and Scrum</p></div>
+      <div><h3>AI-assisted development</h3><p>Claude, Claude Code, GitHub Copilot, ChatGPT, Atlassian Rovo</p></div>
+    </div>
+    <div class="certs">
+      <div><b>Certified ServiceNow Administrator</b><span>ServiceNow, Jul 2024</span></div>
+      <div><b>Performance Testing with JMeter</b><span>Udemy, Jul 2024</span></div>
+      <div><b>AWS Solutions Architect and Developer Associate</b><span>A Cloud Guru, Jan 2023</span></div>
+      <div><b>B.Tech, Computer Science and Engineering</b><span>JNTUH, Hyderabad, 2015 to 2019</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band on-yellow contact" id="contact" aria-labelledby="contact-h">
+  <div class="in">
+    <div>
+      <h2 id="contact-h">Need someone at the gate?</h2>
+      <p>I’m looking for Senior SDET and QA Automation Lead roles, in Hyderabad or remote. LinkedIn is the best way to reach me.</p>
+      <div class="row">
+        <a class="btn main" href="https://www.linkedin.com/in/iamshaibaz/">LinkedIn</a>
+        <a class="btn" href="https://github.com/Iamshaibaz">GitHub</a>
+        <a class="btn" href="https://twitter.com/ShaibazIam">X</a>
+      </div>
+    </div>
+    <img src="assets/shaibaz.webp" width="290" height="362" loading="lazy" alt="Shaibaz Mohammed">
+  </div>
+</section>
 </main>
 
-<footer><div class="wrap">&copy; 2026 Shaibaz Mohammed</div></footer>
+<footer><div class="in"><span>© 2026 Shaibaz Mohammed</span><a href="https://github.com/Iamshaibaz/iamshaibaz.github.io">Source for this site</a></div></footer>
 
+<script src="script.js"></script>
 </body>
 </html>
