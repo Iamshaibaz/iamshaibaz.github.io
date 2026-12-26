@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="modulepreload" href="vendor/three.module.min.js">
 </head>
 <body>
 <a class="skip" href="#work">Skip to my work</a>
@@ -36,7 +37,7 @@
 </nav>
 
 <main>
-<div class="journey flat" id="journey">
+<div class="journey" id="journey">
   <div class="layer"><div class="view">
     <canvas id="scene" role="img" aria-label="A 3D pipeline. Code and data travel along two belts through automated tests, data cleaning and a quality gate. Good ones turn blue and reach the dashboards. Bad ones turn red and break apart at the gate."></canvas>
   </div></div>
@@ -355,6 +356,6 @@
 
 <script src="portrait.js"></script>
 <script src="script.js"></script>
-<!-- The 3D scene (scene.js) is switched off for now: a still picture shows instead. To bring it back, load scene.js here as a module and remove "flat" from #journey. -->
+<script type="module" src="scene.js"></script>
 </body>
 </html>

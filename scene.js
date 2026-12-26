@@ -164,7 +164,8 @@ const build = () => {
     c.height = h;
     const g = c.getContext('2d'), map = new THREE.CanvasTexture(c);
     map.colorSpace = THREE.SRGBColorSpace;
-    map.anisotropy = 8;
+    map.generateMipmaps = false;
+    map.minFilter = THREE.LinearFilter;
     const m = mesh(new THREE.PlaneGeometry(width, width * h / w), new THREE.MeshBasicMaterial({ map, transparent: true, toneMapped: false, side: THREE.DoubleSide }), x, y, z);
     m.rotation.y = turn;
     screens.push({ y, m, paint: (t) => { draw(g, w, h, t); map.needsUpdate = true; }, last: -1 });
@@ -483,6 +484,8 @@ const build = () => {
   /* ---------- Run only while visible, and draw fewer pixels on slower devices ---------- */
   let seen = false, frame = 0, last = 0, slow = 0, frames = 0;
   const loop = (now) => {
+    // Fast screens (120 a second and up) get every second picture, which still looks smooth.
+    if (now - last < 9) { frame = seen && !still() ? requestAnimationFrame(loop) : 0; return; }
     const gap = (now - last) / 1000;
     last = now;
     draw(Math.min(gap, 0.05));
