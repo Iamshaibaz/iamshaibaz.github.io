@@ -77,20 +77,21 @@ nav ul a:hover { color: var(--glow); }
 .hero .what { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; color: #d8e2ef; text-wrap: pretty; }
 .hero .open { margin-top: 14px; font-weight: 600; color: var(--glow); }
 .hero .row { margin-top: 26px; }
-.stop { min-height: 150vh; display: flex; align-items: center; }
+.stop { min-height: 125vh; display: flex; align-items: center; }
 .stop > div { width: min(100%, 1240px); margin-inline: auto; }
 .stop h2 { font-size: clamp(36px, 4.3vw, 57px); max-width: 9.4em; }
 .stop p { margin-top: 20px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 25em; color: #d8e2ef; text-wrap: pretty; }
-.controls { display: flex; align-items: flex-end; justify-content: flex-end; gap: 14px; padding: 0 var(--gutter) 26px; }
+.controls { display: flex; align-items: flex-end; justify-content: flex-end; gap: 6px; padding: 0 var(--gutter) 26px; }
 .controls > * { pointer-events: auto; }
 .rail { display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: #070b14cc; }
 .rail a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: var(--soft); font-weight: 500; font-size: 16px; text-decoration: none; }
 .rail a:hover { color: var(--ink); }
 .rail a[aria-current] { background: var(--glow); color: #04162e; font-weight: 600; }
-.motion { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border: 0; border-radius: 12px; background: #070b14cc; color: var(--soft); font: 500 15px/1 var(--font); cursor: pointer; }
+.motion { display: flex; align-items: center; justify-content: center; width: 52px; min-height: 52px; padding: 0; border: 0; border-radius: 12px; background: #070b14cc; color: var(--soft); font: 500 15px/1 var(--font); cursor: pointer; }
 .motion::before { content: ""; width: 12px; height: 14px; background: linear-gradient(90deg, currentColor 4px, transparent 4px 8px, currentColor 8px); }
 .still .motion::before { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .motion:hover { color: var(--ink); }
+.motion span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Results */
 .results .in { display: grid; gap: clamp(48px, 6vw, 88px); }
@@ -227,6 +228,17 @@ nav ul a:hover { color: var(--glow); }
 footer { padding: 24px var(--gutter); font-size: 15px; color: var(--soft); border-top: 1px solid var(--line); position: relative; background: var(--bg); }
 footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
+/* Large screens: the opening and the menu use the full width, so the words don't float in the middle. */
+@media (min-width: 1500px) {
+  .in { max-width: min(80vw, 1640px); }
+  nav .in, .hero .in { max-width: none; }
+  .stop > div { width: 100%; }
+  .stop h2 { font-size: clamp(57px, 3.7vw, 96px); }
+  .stop p { font-size: clamp(21px, 1.12vw, 30px); max-width: 24em; }
+  .hero .what { font-size: clamp(21px, 1.12vw, 30px); }
+  .hero h1 { font-size: clamp(116px, 7vw, 190px); }
+  .view::after { background: linear-gradient(90deg, #070b14 26%, #070b14e0 35%, #070b1400 50%), linear-gradient(0deg, #070b14 0, #070b1400 20%); }
+}
 @media (max-width: 1080px) {
   .rail { display: none; }
 }
@@ -266,8 +278,7 @@ footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   nav { position: relative; background: none; backdrop-filter: none; pointer-events: none; }
   nav a { pointer-events: auto; }
   .controls { align-items: flex-start; padding: 8px 12px 0; }
-  .motion { width: 44px; min-height: 44px; padding: 0; justify-content: center; }
-  .motion span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .motion { width: 44px; min-height: 44px; }
   nav .in { flex-wrap: wrap; gap: 0 20px; padding: 8px 0 4px; }
   nav ul { width: 100%; justify-content: space-between; gap: 8px; font-size: 15px; }
   html { scroll-padding-top: 12px; }

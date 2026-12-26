@@ -23,7 +23,7 @@
   const setMotion = (on) => {
     moving = on;
     document.documentElement.classList.toggle('still', !on);
-    $('motion').firstElementChild.textContent = on ? 'Pause motion' : 'Play motion';
+    $('motion').title = $('motion').firstElementChild.textContent = on ? 'Pause motion' : 'Play motion';
     ask();
     wake();
   };
