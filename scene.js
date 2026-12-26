@@ -3,7 +3,7 @@
 import * as THREE from './vendor/three.module.min.js';
 
 const journey = document.getElementById('journey'), canvas = document.getElementById('scene');
-const BG = 0x070b14, BLUE = new THREE.Color(0x1673f5), PALE = new THREE.Color(0x4b5669), RED = new THREE.Color(0xff3b2b), WHITE = new THREE.Color(0xa9b8d0);
+const BG = 0x070b14, BLUE = new THREE.Color(0x0880e8), PALE = new THREE.Color(0x4b5669), RED = new THREE.Color(0xff3b2b), WHITE = new THREE.Color(0xa9b8d0);
 const GATE = 31, START = -16, END = 45, GAP = 2.45, SPEED = 2.3, LENGTH = END - START;
 const COUNT = Math.floor(LENGTH / GAP), LOOP = COUNT * GAP;
 const LANE = { code: -1.7, data: 1.7 };
@@ -79,7 +79,7 @@ const build = () => {
   const lit = () => {
     const m = new THREE.MeshStandardMaterial({ metalness: 0.3, roughness: 0.24, envMapIntensity: 0.75 });
     m.onBeforeCompile = (s) => {
-      s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance += vColor.rgb * vColor.rgb * 1.1;\n#endif');
+      s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance += vColor.rgb * vColor.rgb * 0.5;\n#endif');
     };
     return m;
   };
@@ -346,7 +346,7 @@ const build = () => {
   }
   // Release: bars that rise as good work arrives.
   const bars = [];
-  for (let i = 0; i < 13; i++) bars.push(bar(0.34, 1, 0.34, new THREE.MeshStandardMaterial({ color: 0x3f8cff, emissive: 0x1a55c4, roughness: 0.25, metalness: 0.3 }), 37.2 + i * 0.72, 0, 0));
+  for (let i = 0; i < 13; i++) bars.push(bar(0.34, 1, 0.34, new THREE.MeshStandardMaterial({ color: 0x1f8df0, emissive: 0x0c4f9c, roughness: 0.25, metalness: 0.3 }), 37.2 + i * 0.72, 0, 0));
 
   /* ---------- One moment of the pipeline ---------- */
   const packets = (t) => {
@@ -458,7 +458,7 @@ const build = () => {
     for (const s of screens) {
       if (s.paint) { s.m.material.opacity = 1 - first * 0.94; s.m.visible = first < 0.97; }
       s.m.position.y = s.y + Math.sin(time * 0.9 + s.m.position.x) * 0.06;
-      if (s.paint && (s.last < 0 || (time - s.last > 0.05 && Math.abs(look.x - s.m.position.x) < 11))) { s.last = time; s.paint(time); }
+      if (s.paint && s.m.visible && (s.last < 0 || (time - s.last > 0.05 && Math.abs(look.x - s.m.position.x) < 11))) { s.last = time; s.paint(time); }
     }
     // Labels fade out before they reach the words on the left.
     for (const l of labels) l.material.opacity = (1 - first) * (tall ? 1 : smooth(-0.14, 0.06, spare.copy(l.position).project(camera).x));
@@ -470,7 +470,7 @@ const build = () => {
   let dpr = Math.min(devicePixelRatio || 1, 1.75);
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    tall = w < 820;
+    tall = w <= 1000;
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
