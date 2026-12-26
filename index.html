@@ -12,7 +12,7 @@
 <meta property="og:description" content="Quality engineering for software and data. Test automation, CI gates and tested data pipelines.">
 <meta property="og:image" content="https://iamshaibaz.github.io/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b4a50">
+<meta name="theme-color" content="#080c14">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,26 +36,48 @@
 </nav>
 
 <main>
-<header class="hero deep" id="top">
+<header class="hero" id="top">
+  <canvas id="stream" role="img" aria-label="Thousands of points stream through a checkpoint. They arrive scattered and leave in straight, even rows. The bad ones turn red and drop away."></canvas>
   <div class="in">
-    <div>
-      <h1>Quality engineering for software and data</h1>
+    <h1><span>Quality engineering</span> <span>for software and data</span></h1>
+    <div class="say">
       <p class="what">I’m Shaibaz Mohammed, a Senior SDET and QA lead in Hyderabad, India. I’ve spent 7+ years building test automation and CI gates, and I now bring the same checks to data pipelines.</p>
-      <p class="open">Open to QA automation and data engineering roles</p>
+      <p class="open">Open to QA automation and data engineering</p>
       <div class="row">
         <a class="btn main" href="https://www.linkedin.com/in/iamshaibaz/">Message me on LinkedIn</a>
         <a class="btn" href="https://github.com/Iamshaibaz">See my GitHub</a>
       </div>
     </div>
+  </div>
+  <button class="motion" id="motion" type="button">Pause motion</button>
+</header>
+
+<section class="band results" id="results" aria-label="Results">
+  <div class="in">
+    <div class="days">
+      <p class="big"><b>3 days</b> of regression testing, now <b>1</b></p>
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <dl>
+      <div><dt data-count="1600">1,600+</dt><dd>automated UI, API and backend tests built at Zopsmart and Amazon</dd></div>
+      <div><dt data-count="2000">2,000</dt><dd>concurrent users simulated in load tests</dd></div>
+      <div><dt data-count="6">6</dt><dd>people in the QA team I lead</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="focus" aria-labelledby="focus-h">
+  <div class="in">
+    <h2 id="focus-h">One method, two kinds of release</h2>
     <div class="flow">
       <div class="lane" data-lane="software">
-        <h2>Software release</h2>
-        <ol><li>Commit</li><li>UI tests</li><li>API tests</li><li>Load tests</li><li>Release</li></ol>
+        <h3>Software release</h3>
+        <ol><li>Commit</li><li>UI tests</li><li>API tests</li><li>Load tests</li><li>Release</li></ol><i class="pulse" aria-hidden="true"></i>
         <p aria-live="polite">Every test passed, so the build is released.</p>
       </div>
       <div class="lane stopped" data-lane="data">
-        <h2>Data release</h2>
-        <ol><li>Source files</li><li>Row counts</li><li class="no">Amounts</li><li class="off">History</li><li class="off">Publish</li></ol>
+        <h3>Data release</h3>
+        <ol><li>Source files</li><li>Row counts</li><li class="no">Amounts</li><li class="off">History</li><li class="off">Publish</li></ol><i class="pulse" aria-hidden="true"></i>
         <p aria-live="polite">Stopped at amounts. The old data stays in place.</p>
       </div>
       <div class="ask" role="group" aria-label="Pick what happens">
@@ -64,21 +86,6 @@
         <button type="button" data-case="data" aria-pressed="true">A data check fails</button>
       </div>
     </div>
-  </div>
-</header>
-
-<section class="results" id="results" aria-label="Results">
-  <dl class="in">
-    <div><dt>3 days to 1</dt><dd>regression testing time at Zopsmart</dd></div>
-    <div><dt>1,600+</dt><dd>automated UI, API and backend tests built at Zopsmart and Amazon</dd></div>
-    <div><dt>2,000</dt><dd>concurrent users simulated in load tests</dd></div>
-    <div><dt>6</dt><dd>people in the QA team I lead</dd></div>
-  </dl>
-</section>
-
-<section class="band" id="focus" aria-labelledby="focus-h">
-  <div class="in">
-    <h2 id="focus-h">What I do</h2>
     <div class="pair">
       <div>
         <h3>Quality engineering</h3>
@@ -104,7 +111,7 @@
   </div>
 </section>
 
-<section class="band" id="work" aria-labelledby="work-h">
+<section class="band work" id="work" aria-labelledby="work-h">
   <div class="in">
     <h2 id="work-h">Experience</h2>
 
@@ -179,28 +186,38 @@
         <li data-check="country">Orders use the customer’s country on the order date</li>
       </ul>
     </div>
+    <figure class="orders">
+      <figcaption>Every one of the 312 sample orders ends up somewhere</figcaption>
+      <div class="groups">
+        <div class="ok" data-dots="288"><b>288</b> loaded</div>
+        <div class="old" data-dots="11"><b>11</b> replaced</div>
+        <div class="bad" data-dots="13"><b>13</b> rejected</div>
+      </div>
+    </figure>
   </div>
 </section>
 
-<section class="band" id="qahub" aria-labelledby="qahub-h">
+<section class="band hubs" id="qahub" aria-labelledby="qahub-h">
   <div class="in">
-    <div class="hub">
-      <div>
-        <h2 id="qahub-h">QA Hub, a test platform</h2>
-        <p class="lede">Test cases, API checks, load tests, coverage and Jira usually live in separate tools. QA Hub puts them in one place that a team can host itself.</p>
-        <div class="ask" role="group" aria-label="Pick a screen">
-          <button type="button" data-shot="dashboard" aria-pressed="true">Dashboard</button>
-          <button type="button" data-shot="test-run" aria-pressed="false">Run a test</button>
-          <button type="button" data-shot="api-testing" aria-pressed="false">Check an API</button>
-          <button type="button" data-shot="load-test" aria-pressed="false">Load test</button>
-          <button type="button" data-shot="release" aria-pressed="false">Ready to release?</button>
-        </div>
-      </div>
-      <figure>
-        <img id="hub-shot" src="assets/qahub-dashboard.webp" width="1600" height="1040" loading="lazy" alt="QA Hub dashboard with test case counts, results per day, automation pass rate and code coverage">
-        <figcaption id="hub-say" aria-live="polite">Results per day, pass rate and code coverage for one project, on a dashboard each team arranges itself.</figcaption>
-      </figure>
+    <h2 id="qahub-h">QA Hub, a test platform</h2>
+    <p class="lede">Test cases, API checks, load tests, coverage and Jira usually live in separate tools. QA Hub puts them in one place that a team can host itself.</p>
+  </div>
+  <div class="stage" id="stage">
+    <img data-screen="dashboard" data-pos="-1" src="assets/qahub-dashboard.webp" width="1600" height="1040" loading="lazy" alt="QA Hub dashboard with test case counts, results per day, automation pass rate and code coverage">
+    <img data-screen="test-run" data-pos="0" src="assets/qahub-test-run.webp" width="1600" height="1040" loading="lazy" alt="A test run where two steps passed and the third failed, with a Create bug button">
+    <img data-screen="api-testing" data-pos="1" src="assets/qahub-api-testing.webp" width="1600" height="1040" loading="lazy" alt="An API request that places an order, with a 201 response and all 5 assertions passed">
+    <img data-screen="load-test" data-pos="2" src="assets/qahub-load-test.webp" width="1600" height="1040" loading="lazy" alt="A load test with 40 virtual users, all thresholds met, and four charts over time">
+    <img data-screen="release" data-pos="-2" src="assets/qahub-release.webp" width="1600" height="1040" loading="lazy" alt="A release marked Not ready because 2 of its 8 quality gates failed">
+  </div>
+  <div class="in">
+    <div class="ask mid" role="group" aria-label="Pick a screen">
+      <button type="button" data-shot="dashboard" aria-pressed="false">Dashboard</button>
+      <button type="button" data-shot="test-run" aria-pressed="true">Run a test</button>
+      <button type="button" data-shot="api-testing" aria-pressed="false">Check an API</button>
+      <button type="button" data-shot="load-test" aria-pressed="false">Load test</button>
+      <button type="button" data-shot="release" aria-pressed="false">Ready to release?</button>
     </div>
+    <p class="cap" id="hub-say" aria-live="polite">Testers mark each step and say what happened. A failed step can become a Jira bug from the same screen.</p>
     <div class="kit">
       <div><h3>Manual testing</h3><p>Versioned test cases, step-by-step runs with evidence, and Jira bugs created from a failed step.</p></div>
       <div><h3>Automated testing</h3><p>Results from CI, flaky test tracking, API and database checks, k6 load tests, and coverage gates on pull requests.</p></div>
@@ -277,6 +294,9 @@
 <section class="band soft skills" id="skills" aria-labelledby="skills-h">
   <div class="in">
     <h2 id="skills-h">Tools and skills</h2>
+  </div>
+  <div class="belt" aria-hidden="true"><div><img src="assets/tools/rancher.svg" width="40" height="40" alt=""><img src="assets/tools/javascript.svg" width="40" height="40" alt=""><img src="assets/tools/microsoft-teams.svg" width="40" height="40" alt=""><img src="assets/tools/maven.svg" width="40" height="40" alt=""><img src="assets/tools/jmeter.svg" width="40" height="40" alt=""><img src="assets/tools/vs-code.svg" width="40" height="40" alt=""><img src="assets/tools/mocha.svg" width="40" height="40" alt=""><img src="assets/tools/eclipse.svg" width="40" height="40" alt=""><img src="assets/tools/testrail.svg" width="40" height="40" alt=""><img src="assets/tools/junit-5.svg" width="40" height="40" alt=""><img src="assets/tools/python.svg" width="40" height="40" alt=""><img src="assets/tools/aws.svg" width="40" height="40" alt=""><img src="assets/tools/redis.svg" width="40" height="40" alt=""><img src="assets/tools/intellij-idea.svg" width="40" height="40" alt=""><img src="assets/tools/bitbucket.svg" width="40" height="40" alt=""><img src="assets/tools/gradle.svg" width="40" height="40" alt=""><img src="assets/tools/slack.svg" width="40" height="40" alt=""><img src="assets/tools/github-actions.svg" width="40" height="40" alt=""><img src="assets/tools/playwright.svg" width="40" height="40" alt=""><img src="assets/tools/selenium.svg" width="40" height="40" alt=""><img src="assets/tools/mysql.svg" width="40" height="40" alt=""><img src="assets/tools/kubernetes.svg" width="40" height="40" alt=""><img src="assets/tools/neo4j.svg" width="40" height="40" alt=""><img src="assets/tools/gitlab-ci-cd.svg" width="40" height="40" alt=""><img src="assets/tools/android-studio.svg" width="40" height="40" alt=""><img src="assets/tools/cassandra.svg" width="40" height="40" alt=""><img src="assets/tools/mongodb.svg" width="40" height="40" alt=""><img src="assets/tools/google-chat.svg" width="40" height="40" alt=""><img src="assets/tools/gitlab.svg" width="40" height="40" alt=""><img src="assets/tools/splunk.svg" width="40" height="40" alt=""><img src="assets/tools/spring-boot.svg" width="40" height="40" alt=""><img src="assets/tools/yarn.svg" width="40" height="40" alt=""><img src="assets/tools/pycharm.svg" width="40" height="40" alt=""><img src="assets/tools/palantir-foundry.svg" width="40" height="40" alt=""><img src="assets/tools/cypress.svg" width="40" height="40" alt=""><img src="assets/tools/jenkins.svg" width="40" height="40" alt=""><img src="assets/tools/rancher.svg" width="40" height="40" alt=""><img src="assets/tools/javascript.svg" width="40" height="40" alt=""><img src="assets/tools/microsoft-teams.svg" width="40" height="40" alt=""><img src="assets/tools/maven.svg" width="40" height="40" alt=""><img src="assets/tools/jmeter.svg" width="40" height="40" alt=""><img src="assets/tools/vs-code.svg" width="40" height="40" alt=""><img src="assets/tools/mocha.svg" width="40" height="40" alt=""><img src="assets/tools/eclipse.svg" width="40" height="40" alt=""><img src="assets/tools/testrail.svg" width="40" height="40" alt=""><img src="assets/tools/junit-5.svg" width="40" height="40" alt=""><img src="assets/tools/python.svg" width="40" height="40" alt=""><img src="assets/tools/aws.svg" width="40" height="40" alt=""><img src="assets/tools/redis.svg" width="40" height="40" alt=""><img src="assets/tools/intellij-idea.svg" width="40" height="40" alt=""><img src="assets/tools/bitbucket.svg" width="40" height="40" alt=""><img src="assets/tools/gradle.svg" width="40" height="40" alt=""><img src="assets/tools/slack.svg" width="40" height="40" alt=""><img src="assets/tools/github-actions.svg" width="40" height="40" alt=""><img src="assets/tools/playwright.svg" width="40" height="40" alt=""><img src="assets/tools/selenium.svg" width="40" height="40" alt=""><img src="assets/tools/mysql.svg" width="40" height="40" alt=""><img src="assets/tools/kubernetes.svg" width="40" height="40" alt=""><img src="assets/tools/neo4j.svg" width="40" height="40" alt=""><img src="assets/tools/gitlab-ci-cd.svg" width="40" height="40" alt=""><img src="assets/tools/android-studio.svg" width="40" height="40" alt=""><img src="assets/tools/cassandra.svg" width="40" height="40" alt=""><img src="assets/tools/mongodb.svg" width="40" height="40" alt=""><img src="assets/tools/google-chat.svg" width="40" height="40" alt=""><img src="assets/tools/gitlab.svg" width="40" height="40" alt=""><img src="assets/tools/splunk.svg" width="40" height="40" alt=""><img src="assets/tools/spring-boot.svg" width="40" height="40" alt=""><img src="assets/tools/yarn.svg" width="40" height="40" alt=""><img src="assets/tools/pycharm.svg" width="40" height="40" alt=""><img src="assets/tools/palantir-foundry.svg" width="40" height="40" alt=""><img src="assets/tools/cypress.svg" width="40" height="40" alt=""><img src="assets/tools/jenkins.svg" width="40" height="40" alt=""></div><div><img src="assets/tools/github.svg" width="40" height="40" alt=""><img src="assets/tools/git.svg" width="40" height="40" alt=""><img src="assets/tools/azure-devops.svg" width="40" height="40" alt=""><img src="assets/tools/postman.svg" width="40" height="40" alt=""><img src="assets/tools/linux.svg" width="40" height="40" alt=""><img src="assets/tools/docker.svg" width="40" height="40" alt=""><img src="assets/tools/swagger.svg" width="40" height="40" alt=""><img src="assets/tools/charles-proxy.svg" width="40" height="40" alt=""><img src="assets/tools/claude.svg" width="40" height="40" alt=""><img src="assets/tools/postgresql.svg" width="40" height="40" alt=""><img src="assets/tools/typescript.svg" width="40" height="40" alt=""><img src="assets/tools/log4j.svg" width="40" height="40" alt=""><img src="assets/tools/appium.svg" width="40" height="40" alt=""><img src="assets/tools/vitest.svg" width="40" height="40" alt=""><img src="assets/tools/dbeaver.svg" width="40" height="40" alt=""><img src="assets/tools/azure.svg" width="40" height="40" alt=""><img src="assets/tools/npm.svg" width="40" height="40" alt=""><img src="assets/tools/sql.svg" width="40" height="40" alt=""><img src="assets/tools/node-js.svg" width="40" height="40" alt=""><img src="assets/tools/discord.svg" width="40" height="40" alt=""><img src="assets/tools/github-copilot.svg" width="40" height="40" alt=""><img src="assets/tools/jira.svg" width="40" height="40" alt=""><img src="assets/tools/jest.svg" width="40" height="40" alt=""><img src="assets/tools/cucumber.svg" width="40" height="40" alt=""><img src="assets/tools/autoit.svg" width="40" height="40" alt=""><img src="assets/tools/nginx.svg" width="40" height="40" alt=""><img src="assets/tools/sonarqube.svg" width="40" height="40" alt=""><img src="assets/tools/kafka.svg" width="40" height="40" alt=""><img src="assets/tools/notion.svg" width="40" height="40" alt=""><img src="assets/tools/atlassian-rovo.svg" width="40" height="40" alt=""><img src="assets/tools/burp-suite.svg" width="40" height="40" alt=""><img src="assets/tools/chatgpt.svg" width="40" height="40" alt=""><img src="assets/tools/dynatrace.svg" width="40" height="40" alt=""><img src="assets/tools/robot-framework.svg" width="40" height="40" alt=""><img src="assets/tools/notepadpp.svg" width="40" height="40" alt=""><img src="assets/tools/confluence.svg" width="40" height="40" alt=""><img src="assets/tools/kibana.svg" width="40" height="40" alt=""><img src="assets/tools/java.svg" width="40" height="40" alt=""><img src="assets/tools/github.svg" width="40" height="40" alt=""><img src="assets/tools/git.svg" width="40" height="40" alt=""><img src="assets/tools/azure-devops.svg" width="40" height="40" alt=""><img src="assets/tools/postman.svg" width="40" height="40" alt=""><img src="assets/tools/linux.svg" width="40" height="40" alt=""><img src="assets/tools/docker.svg" width="40" height="40" alt=""><img src="assets/tools/swagger.svg" width="40" height="40" alt=""><img src="assets/tools/charles-proxy.svg" width="40" height="40" alt=""><img src="assets/tools/claude.svg" width="40" height="40" alt=""><img src="assets/tools/postgresql.svg" width="40" height="40" alt=""><img src="assets/tools/typescript.svg" width="40" height="40" alt=""><img src="assets/tools/log4j.svg" width="40" height="40" alt=""><img src="assets/tools/appium.svg" width="40" height="40" alt=""><img src="assets/tools/vitest.svg" width="40" height="40" alt=""><img src="assets/tools/dbeaver.svg" width="40" height="40" alt=""><img src="assets/tools/azure.svg" width="40" height="40" alt=""><img src="assets/tools/npm.svg" width="40" height="40" alt=""><img src="assets/tools/sql.svg" width="40" height="40" alt=""><img src="assets/tools/node-js.svg" width="40" height="40" alt=""><img src="assets/tools/discord.svg" width="40" height="40" alt=""><img src="assets/tools/github-copilot.svg" width="40" height="40" alt=""><img src="assets/tools/jira.svg" width="40" height="40" alt=""><img src="assets/tools/jest.svg" width="40" height="40" alt=""><img src="assets/tools/cucumber.svg" width="40" height="40" alt=""><img src="assets/tools/autoit.svg" width="40" height="40" alt=""><img src="assets/tools/nginx.svg" width="40" height="40" alt=""><img src="assets/tools/sonarqube.svg" width="40" height="40" alt=""><img src="assets/tools/kafka.svg" width="40" height="40" alt=""><img src="assets/tools/notion.svg" width="40" height="40" alt=""><img src="assets/tools/atlassian-rovo.svg" width="40" height="40" alt=""><img src="assets/tools/burp-suite.svg" width="40" height="40" alt=""><img src="assets/tools/chatgpt.svg" width="40" height="40" alt=""><img src="assets/tools/dynatrace.svg" width="40" height="40" alt=""><img src="assets/tools/robot-framework.svg" width="40" height="40" alt=""><img src="assets/tools/notepadpp.svg" width="40" height="40" alt=""><img src="assets/tools/confluence.svg" width="40" height="40" alt=""><img src="assets/tools/kibana.svg" width="40" height="40" alt=""><img src="assets/tools/java.svg" width="40" height="40" alt=""></div></div>
+  <div class="in">
     <div class="kit">
       <div><h3>Test automation</h3><ul class="tools"><li><img src="assets/tools/selenium.svg" width="18" height="18" loading="lazy" alt="">Selenium</li><li><img src="assets/tools/playwright.svg" width="18" height="18" loading="lazy" alt="">Playwright</li><li><img src="assets/tools/cypress.svg" width="18" height="18" loading="lazy" alt="">Cypress</li><li><img src="assets/tools/appium.svg" width="18" height="18" loading="lazy" alt="">Appium</li><li><img src="assets/tools/robot-framework.svg" width="18" height="18" loading="lazy" alt="">Robot Framework</li><li><img src="assets/tools/selenium-grid.svg" width="18" height="18" loading="lazy" alt="">Selenium Grid</li><li><img src="assets/tools/browserstack.svg" width="18" height="18" loading="lazy" alt="">BrowserStack</li><li><img src="assets/tools/testng.svg" width="18" height="18" loading="lazy" alt="">TestNG</li><li><img src="assets/tools/junit-5.svg" width="18" height="18" loading="lazy" alt="">JUnit 5</li><li><img src="assets/tools/cucumber.svg" width="18" height="18" loading="lazy" alt="">Cucumber</li><li><img src="assets/tools/mocha.svg" width="18" height="18" loading="lazy" alt="">Mocha</li><li><img src="assets/tools/jest.svg" width="18" height="18" loading="lazy" alt="">Jest</li><li><img src="assets/tools/vitest.svg" width="18" height="18" loading="lazy" alt="">Vitest</li><li><img src="assets/tools/autoit.svg" width="18" height="18" loading="lazy" alt="">AutoIt</li></ul></div>
       <div><h3>Data</h3><ul class="tools"><li><img src="assets/tools/palantir-foundry.svg" width="18" height="18" loading="lazy" alt="">Palantir Foundry</li><li><img src="assets/tools/sql.svg" width="18" height="18" loading="lazy" alt="">SQL</li><li><img src="assets/tools/postgresql.svg" width="18" height="18" loading="lazy" alt="">PostgreSQL</li><li><img src="assets/tools/mysql.svg" width="18" height="18" loading="lazy" alt="">MySQL</li><li><img src="assets/tools/mongodb.svg" width="18" height="18" loading="lazy" alt="">MongoDB</li><li><img src="assets/tools/redis.svg" width="18" height="18" loading="lazy" alt="">Redis</li><li><img src="assets/tools/cassandra.svg" width="18" height="18" loading="lazy" alt="">Cassandra</li><li><img src="assets/tools/neo4j.svg" width="18" height="18" loading="lazy" alt="">Neo4j</li><li><img src="assets/tools/kafka.svg" width="18" height="18" loading="lazy" alt="">Kafka</li><li><img src="assets/tools/dbeaver.svg" width="18" height="18" loading="lazy" alt="">DBeaver</li><li><img src="assets/tools/qr-migrator.svg" width="18" height="18" loading="lazy" alt="">QR Migrator</li></ul></div>
@@ -304,24 +324,26 @@
   </div>
 </section>
 
-<section class="band deep contact" id="contact" aria-labelledby="contact-h">
+<section class="band contact" id="contact" aria-labelledby="contact-h">
   <div class="in">
     <div>
       <h2 id="contact-h">Get in touch</h2>
-      <p>I’m looking for QA automation and data engineering roles, in Hyderabad or remote. LinkedIn is the best way to reach me.</p>
+      <p>I’m open to QA automation and data engineering, in Hyderabad or remote. LinkedIn is the best way to reach me.</p>
       <div class="row">
         <a class="btn main" href="https://www.linkedin.com/in/iamshaibaz/">LinkedIn</a>
         <a class="btn" href="https://github.com/Iamshaibaz">GitHub</a>
         <a class="btn" href="https://twitter.com/ShaibazIam">X</a>
       </div>
     </div>
-    <img src="assets/shaibaz.webp" width="290" height="362" loading="lazy" alt="Shaibaz Mohammed">
+    <canvas id="face" role="img" aria-label="Portrait of Shaibaz Mohammed drawn in dots"></canvas>
   </div>
 </section>
 </main>
 
 <footer><div class="in"><span>© 2026 Shaibaz Mohammed</span><a href="https://github.com/Iamshaibaz/iamshaibaz.github.io">Source for this site</a></div></footer>
 
+<script src="portrait.js"></script>
+<script src="stream.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
