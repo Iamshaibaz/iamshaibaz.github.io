@@ -24,6 +24,7 @@
     moving = on;
     document.documentElement.classList.toggle('still', !on);
     $('motion').title = $('motion').firstElementChild.textContent = on ? 'Pause motion' : 'Play motion';
+    for (const el of movers) el.due = true;
     ask();
     wake();
   };
@@ -116,13 +117,17 @@
   const follow = () => {
     queued = false;
     const tall = innerHeight;
-    const tops = movers.map((el) => el.getBoundingClientRect().top);
-    movers.forEach((el, i) => {
+    // Only the ones on or near the screen, and any that just left it.
+    const now = movers.filter((el) => el.near || el.due), tops = now.map((el) => el.getBoundingClientRect().top);
+    now.forEach((el, i) => {
+      el.due = false;
       const p = moving ? Math.min(1, Math.max(0, (tall - tops[i]) / (tall * 0.42))) : 1;
       if (el.p !== p) { el.p = p; el.style.setProperty('--p', (1 - (1 - p) ** 3).toFixed(3)); }
     });
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(follow); } };
+  const nearby = new IntersectionObserver((list) => { for (const e of list) { e.target.near = e.isIntersecting; e.target.due = true; } ask(); }, { rootMargin: '50% 0px' });
+  for (const el of movers) nearby.observe(el);
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
 

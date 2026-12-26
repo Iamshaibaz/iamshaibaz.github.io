@@ -48,6 +48,8 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Navigation */
 nav { position: sticky; top: 0; z-index: 10; padding: 0 var(--gutter); background: #070b14c7; backdrop-filter: blur(14px); }
+/* Blurring what is behind the menu is slow on phones, so there it is plain. */
+@media (pointer: coarse) { nav { background: #070b14f5; backdrop-filter: none; } }
 nav .in { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; }
 nav a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 nav .name { font-weight: 700; font-size: 18px; white-space: nowrap; }
@@ -63,6 +65,12 @@ nav ul a:hover { color: var(--glow); }
 .view { overflow: hidden; }
 .view canvas { display: block; width: 100%; height: 100%; opacity: 0; }
 .ready .view canvas { opacity: 1; }
+/* Phones and tablets play the scene as video, one clip per stop. */
+.reel, .reel video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reel video { object-fit: cover; object-position: 50% 0; visibility: hidden; }
+.reel .on { visibility: visible; will-change: transform, opacity; }
+.reel .clip-0 { object-position: 50% 88%; }
+@media (min-aspect-ratio: 1/1) { .reel video, .reel .clip-0 { object-position: 78% 50%; } }
 .flat .view { background: url("assets/pipeline.webp") 60% 50% / cover; }
 .flat .view canvas, .flat .rail { display: none; }
 .view::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #070b14 38%, #070b14e6 46%, #070b1400 64%), linear-gradient(0deg, #070b14 0, #070b1400 20%); opacity: calc(1 - var(--first, 0) * 0.12); }

@@ -6,6 +6,7 @@ A fast static site in HTML, CSS and JavaScript, hosted on GitHub Pages. There is
 
 - `index.html`: all the text
 - `styles.css`: colours are at the top, motion at the bottom
+- `stage.js`: picks the 3D pipeline on computers, or the same scene as video (`assets/reel/`) on phones and tablets
 - `scene.js`: the 3D pipeline at the top, drawn with [three.js](https://threejs.org) (in `vendor/`). The camera stops are in `PATH`
 - `script.js`: the dot portrait, scroll effects and pickers. `portrait.js` holds the photo as numbers
 - `assets/`: app screenshots, icon and the image shown when the link is shared. Tool icons are in `assets/tools/`, one per tool
